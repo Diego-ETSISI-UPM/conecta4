@@ -1,7 +1,7 @@
 package modelo;
 
 public class Ficha {
-    int jugador;
+    private int jugador;
 
     Ficha(int valor) {
         this.jugador = valor;

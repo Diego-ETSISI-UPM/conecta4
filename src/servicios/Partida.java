@@ -3,7 +3,7 @@ package servicios;
 import modelo.Tablero;
 
 public class Partida {
-    Tablero tablero = new Tablero();
+    private Tablero tablero = new Tablero();
     private final int IGUALDADES = 3;
 
     public int jugadasTotales() {

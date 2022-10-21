@@ -1,9 +1,9 @@
 package modelo;
 
 public class Tablero {
-    final int filas = 6;
-    final int columnas = 7;
-    Ficha[][] tablero = new Ficha[filas][columnas];
+    private final int FILAS = 6;
+    private final int COLUMNAS = 7;
+    private Ficha[][] tablero = new Ficha[FILAS][COLUMNAS];
 
     public void colocarFicha(int fila, int columna, int jugador) {
         Ficha ficha = new Ficha(jugador);
@@ -15,15 +15,15 @@ public class Tablero {
     }
 
     public int size() {
-        return this.filas * this.columnas;
+        return this.FILAS * this.COLUMNAS;
     }
 
     public int getFilas() {
-        return this.filas;
+        return this.FILAS;
     }
 
     public int getColumnas() {
-        return this.columnas;
+        return this.COLUMNAS;
     }
 
     public int getJugadorEn(int fila, int columna) {
