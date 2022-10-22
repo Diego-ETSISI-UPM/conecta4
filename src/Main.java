@@ -4,7 +4,7 @@ import servicios.Partida;
 
 public class Main {
     public static void main(String[] args) {
-        int partidas = 100;
+        int partidas = 1;
         while (partidas > 0) {
             System.out.println("conecta4_1: " + partidas);
             Partida partida = new Partida();
@@ -13,5 +13,6 @@ public class Main {
             juego.jugar(partida, vista);
             partidas--;
         }
+        System.out.println("Partida Finalizada");
     }
 }

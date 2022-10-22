@@ -3,13 +3,18 @@ package consola;
 import modelo.Tablero;
 
 import java.util.Random;
+import java.util.Scanner;
 
 public class Vista {
     public int pedirColumna(Tablero tablero) {
-        //capturar por pantalla
-        //comprobar validez
+        Scanner teclado = new Scanner(System.in);
+        int columna;
+        do {
+            System.out.print("Introduce una columna (0-6): ");
+            columna = teclado.nextInt();
+        }while(columna<0 || columna >6);
         mostrar(tablero);
-        return 1;
+        return columna;
     }
 
     public int pedirColumna() {
