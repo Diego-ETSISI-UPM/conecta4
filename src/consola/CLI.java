@@ -18,7 +18,7 @@ public class CLI {
                         //columna = vista.pedirColumna();
                         fila = partida.colocarFicha(columna, jugador);
                     }catch (Exception e){
-                        System.out.println("Debes ingresar una columna del 0 al 6" + e);
+                        System.out.println("-Debes ingresar una columna del 0 al 6- " + e);
                     }
 
             }
