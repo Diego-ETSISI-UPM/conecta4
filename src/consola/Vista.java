@@ -24,7 +24,7 @@ public class Vista {
     }
 
     public void mostrar(Tablero tablero) {
-        System.out.println("\nCONECTA4_1");
+        System.out.println("\nCONECTA4.1");
         System.out.println("\n\tcolumnas:\t0\t1\t2\t3\t4\t5\t6\t");
         System.out.println("\t--\t--\t--\t--\t--\t--\t--\t--\t--");
         int filas = tablero.getFilas();
