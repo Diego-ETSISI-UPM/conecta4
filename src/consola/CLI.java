@@ -4,6 +4,7 @@ import servicios.Partida;
 
 public class CLI {
     public void jugar(Partida partida, Vista vista) {
+        vista.mostrar(partida.getTablero());
         int jugadas = partida.jugadasTotales();
         boolean terminado = false;
         while (jugadas > 0) {  //!terminado && jugadas>0
@@ -20,7 +21,6 @@ public class CLI {
                     }catch (Exception e){
                         System.out.println("-Debes ingresar una columna del 0 al 6- " + e);
                     }
-
             }
             vista.mostrar(partida.getTablero());
             jugadas--;

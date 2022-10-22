@@ -2,6 +2,7 @@ package consola;
 
 import modelo.Tablero;
 
+import java.awt.*;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -10,7 +11,7 @@ public class Vista {
         int columna;
         Scanner teclado = new Scanner(System.in);
         do {
-            System.out.print("Introduce una columna (0-6): ");
+            System.out.print("Ingrece una ficha en cualquier columna del 0 al 6: ");
             columna = teclado.nextInt();
         } while (columna < 0 || columna > 6);
         mostrar(tablero);
@@ -23,8 +24,9 @@ public class Vista {
     }
 
     public void mostrar(Tablero tablero) {
+        System.out.println("\nCONECTA4_1");
         System.out.println("\n\tcolumnas:\t0\t1\t2\t3\t4\t5\t6\t");
-        System.out.println("\t--\t--\t--\t--\t--\t--\t--\t--\t--\t--");
+        System.out.println("\t--\t--\t--\t--\t--\t--\t--\t--\t--");
         int filas = tablero.getFilas();
         int columnas = tablero.getColumnas();
         for (int fila = filas - 1; fila > -1; fila--) {
@@ -36,6 +38,6 @@ public class Vista {
             }
             System.out.println();
         }
-        System.out.println();
+        System.out.println("\t--\t--\t--\t--\t--\t--\t--\t--\t--");
     }
 }

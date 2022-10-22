@@ -6,7 +6,6 @@ public class Main {
     public static void main(String[] args) {
         int partidas = 1;
         while (partidas > 0) {
-            System.out.println("conecta4_1: " + partidas);
             Partida partida = new Partida();
             Vista vista = new Vista();
             CLI juego = new CLI();
@@ -14,7 +13,5 @@ public class Main {
             partidas--;
         }
         System.out.println("Partida Finalizada");
-
-
     }
 }
