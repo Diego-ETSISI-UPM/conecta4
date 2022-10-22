@@ -11,7 +11,7 @@ public class Vista {
         mostrar(tablero);
         Scanner teclado = new Scanner(System.in);
         do {
-            System.out.print("Ingrece una ficha en cualquier columna del 0 al 6: ");
+            System.out.print("Ingrese una ficha en cualquier columna del 0 al 6: ");
             columna = teclado.nextInt();
         } while (columna < 0 || columna > 6);
         return columna;
