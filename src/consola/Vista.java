@@ -2,19 +2,18 @@ package consola;
 
 import modelo.Tablero;
 
-import java.awt.*;
 import java.util.Random;
 import java.util.Scanner;
 
 public class Vista {
     public int pedirColumna(Tablero tablero) {
         int columna;
+        mostrar(tablero);
         Scanner teclado = new Scanner(System.in);
         do {
             System.out.print("Ingrece una ficha en cualquier columna del 0 al 6: ");
             columna = teclado.nextInt();
         } while (columna < 0 || columna > 6);
-        mostrar(tablero);
         return columna;
     }
 
