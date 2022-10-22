@@ -25,7 +25,7 @@ public class Partida {
             }
             filaA++;
         }
-        System.out.println("\u001B[33m"+"*La Columna " + columna + " esta llena *" + "\u001B[0m");
+        System.out.println("columna " + columna + " llena");
         return fila;
     }
 

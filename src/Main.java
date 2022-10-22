@@ -12,6 +12,5 @@ public class Main {
             juego.jugar(partida, vista);
             partidas--;
         }
-        System.out.println("Partida Finalizada");
     }
 }
