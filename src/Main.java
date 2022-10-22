@@ -4,7 +4,7 @@ import servicios.Partida;
 
 public class Main {
     public static void main(String[] args) {
-        int partidas = 1;
+        int partidas = 2;
         while (partidas > 0) {
             Partida partida = new Partida();
             Vista vista = new Vista();
