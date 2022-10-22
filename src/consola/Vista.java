@@ -8,7 +8,7 @@ import java.util.Scanner;
 public class Vista {
     public int pedirColumna(Tablero tablero) {
         int columna;
-        //mostrar(tablero);
+        mostrar(tablero);
         Scanner teclado = new Scanner(System.in);
         do {
             System.out.print("Ingrese una ficha en cualquier columna del 0 al 6: ");
