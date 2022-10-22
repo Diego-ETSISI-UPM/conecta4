@@ -13,9 +13,14 @@ public class CLI {
             int fila = partida.getTablero().getFilas();
             int columna = -1;
             while (fila == partida.getTablero().getFilas()) {
-                columna = vista.pedirColumna(partida.getTablero());
-                //columna = vista.pedirColumna();
-                fila = partida.colocarFicha(columna, jugador);
+                    try {
+                        columna = vista.pedirColumna(partida.getTablero());
+                        //columna = vista.pedirColumna();
+                        fila = partida.colocarFicha(columna, jugador);
+                    }catch (Exception e){
+                        System.out.println("Debes ingresar una columna del 0 al 6" + e);
+                    }
+
             }
             vista.mostrar(partida.getTablero());
             jugadas--;

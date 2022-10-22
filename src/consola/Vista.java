@@ -7,12 +7,12 @@ import java.util.Scanner;
 
 public class Vista {
     public int pedirColumna(Tablero tablero) {
-        Scanner teclado = new Scanner(System.in);
         int columna;
+        Scanner teclado = new Scanner(System.in);
         do {
             System.out.print("Introduce una columna (0-6): ");
             columna = teclado.nextInt();
-        }while(columna<0 || columna >6);
+        } while (columna < 0 || columna > 6);
         mostrar(tablero);
         return columna;
     }

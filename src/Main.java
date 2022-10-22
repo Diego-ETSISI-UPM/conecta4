@@ -14,5 +14,7 @@ public class Main {
             partidas--;
         }
         System.out.println("Partida Finalizada");
+
+
     }
 }
