@@ -3,27 +3,35 @@ package consola;
 import servicios.Partida;
 
 public class CLI {
-    public void jugar(Partida partida, Vista vista) {
-        int jugadas = partida.jugadasTotales();
+    private final Partida partida;
+    private final Vista vista;
+
+    public CLI(Partida partida, Vista vista) {
+        this.partida = partida;
+        this.vista = vista;
+    }
+
+    public void jugar() {
+        int jugadas = this.partida.jugadasTotales();
         //boolean terminado = false;
         while (jugadas > 0) { //(!terminado && (jugadas > 0))
             int jugador;
             if (jugadas % 2 == 0) jugador = 1;
             else jugador = 2;
-            int fila = partida.getTablero().getFilas();
+            int fila = this.partida.getTablero().getFilas();
             int columna = -1;
-            while (fila == partida.getTablero().getFilas()) {
+            while (fila == this.partida.getTablero().getFilas()) {
                 //columna = vista.pedirColumna();
                 try {
-                    columna = vista.pedirColumna(partida.getTablero());
-                    fila = partida.colocarFicha(columna, jugador);
+                    columna = this.vista.pedirColumna(this.partida.getTablero());
+                    fila = this.partida.colocarFicha(columna, jugador);
                 } catch (Exception e) {
-                    System.out.println("sólo vale una columna de 0 a 6: " + e);
+                    System.out.println("sï¿½lo vale una columna de 0 a 6: " + e);
                 }
             }
-            vista.mostrar(partida.getTablero());
+            this.vista.mostrar(this.partida.getTablero());
             jugadas--;
-            System.out.println("\njugada " + (partida.getTablero().size() - jugadas) + ": jugó el " + jugador + " en columna " + columna + " fila " + fila);
+            System.out.println("\njugada " + (this.partida.getTablero().size() - jugadas) + ": jugï¿½ el " + jugador + " en columna " + columna + " fila " + fila);
             //terminado = partida.comprobarEstado(jugador, fila, columna);
             //if (terminado) vista.mostrar(partida.getTablero());
         }
