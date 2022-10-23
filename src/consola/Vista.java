@@ -27,7 +27,7 @@ public class Vista {
         mostrar(tablero);
         Scanner teclado = new Scanner(System.in);
         do {
-            System.out.print("introduce una columna [0-6]: ");
+            System.out.print("Introduce una columna [0-6]: ");
             columna = teclado.nextInt();
         } while (columna < 0 || columna > 6);
         return columna;
@@ -37,6 +37,11 @@ public class Vista {
         Random rnd = new Random();
         return rnd.nextInt(0, 7);
     }
-
+    public void mensajePartida(Tablero tablero,int jugadas,int jugador,int columna,int fila){
+        System.out.println("\njugada " + (tablero.size() - jugadas) + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
+    }
+    public void validarColumnaNumerica(Exception e){
+        System.out.println("Solo vale una columna de 0 a 6: " + e);
+    }
 
 }

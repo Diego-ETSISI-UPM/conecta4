@@ -26,12 +26,12 @@ public class CLI {
                     columna = this.vista.pedirColumna(this.partida.getTablero());
                     fila = this.partida.colocarFicha(columna, jugador);
                 } catch (Exception e) {
-                    System.out.println("solo vale una columna de 0 a 6: " + e);
+                    this.vista.validarColumnaNumerica(e);
                 }
             }
             this.vista.mostrar(this.partida.getTablero());
             jugadas--;
-            System.out.println("\njugada " + (this.partida.getTablero().size() - jugadas) + ": jugo el " + jugador + " en columna " + columna + " fila " + fila);
+            this.vista.mensajePartida(this.partida.getTablero(),jugadas,jugador,columna,fila);
             //terminado = partida.comprobarEstado(jugador, fila, columna);
             //if (terminado) vista.mostrar(partida.getTablero());
         }

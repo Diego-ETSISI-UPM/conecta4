@@ -3,7 +3,11 @@ package servicios;
 import modelo.Tablero;
 
 public class Partida {
-    private Tablero tablero = new Tablero();
+    private final Tablero tablero;
+    public Partida(Tablero tablero) {
+        this.tablero = tablero;
+    }
+
     private final int IGUALDADES = 3;
 
     public int jugadasTotales() {
@@ -25,7 +29,7 @@ public class Partida {
             }
             filaA++;
         }
-        System.out.println("columna " + columna + " llena");
+        System.out.println("Columna " + columna + " llena");
         return fila;
     }
 
