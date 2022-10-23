@@ -6,22 +6,6 @@ import java.util.Random;
 import java.util.Scanner;
 
 public class Vista {
-    public int pedirColumna(Tablero tablero) {
-        int columna;
-        mostrar(tablero);
-        Scanner teclado = new Scanner(System.in);
-        do {
-            System.out.print("introduce una columna [0-6]: ");
-            columna = teclado.nextInt();
-        } while (columna < 0 || columna > 6);
-        return columna;
-    }
-
-    public int pedirColumna() {
-        Random rnd = new Random();
-        return rnd.nextInt(0, 7);
-    }
-
     public void mostrar(Tablero tablero) {
         System.out.println("\n\tcolumnas:\t0\t1\t2\t3\t4\t5\t6\t");
         System.out.println("\t--\t--\t--\t--\t--\t--\t--\t--\t--\t--");
@@ -38,4 +22,21 @@ public class Vista {
         }
         System.out.println();
     }
+    public int pedirColumna(Tablero tablero) {
+        int columna;
+        mostrar(tablero);
+        Scanner teclado = new Scanner(System.in);
+        do {
+            System.out.print("introduce una columna [0-6]: ");
+            columna = teclado.nextInt();
+        } while (columna < 0 || columna > 6);
+        return columna;
+    }
+
+    public int pedirColumna() {
+        Random rnd = new Random();
+        return rnd.nextInt(0, 7);
+    }
+
+
 }
