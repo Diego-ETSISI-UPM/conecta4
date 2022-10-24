@@ -2,9 +2,6 @@ package consola;
 
 import modelo.Tablero;
 
-import java.util.Random;
-import java.util.Scanner;
-
 public class Vista {
     public void mostrar(Tablero tablero) {
         System.out.println("\n\tcolumnas:\t0\t1\t2\t3\t4\t5\t6\t");
@@ -22,20 +19,9 @@ public class Vista {
         }
         System.out.println();
     }
-    public int pedirColumna(Tablero tablero) {
-        int columna;
-        mostrar(tablero);
-        Scanner teclado = new Scanner(System.in);
-        do {
-            System.out.print("Introduce una columna [0-6]: ");
-            columna = teclado.nextInt();
-        } while (columna < 0 || columna > 6);
-        return columna;
-    }
 
-    public int pedirColumna() {
-        Random rnd = new Random();
-        return rnd.nextInt(0, 7);
+    public void mensajeIntroduce(){
+        System.out.print("Introduce una columna [0-6]: ");
     }
     public void mensajePartida(Tablero tablero,int jugadas,int jugador,int columna,int fila){
         System.out.println("\njugada " + (tablero.size() - jugadas) + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
