@@ -20,14 +20,20 @@ public class Vista {
         System.out.println();
     }
 
-    public void mensajeIntroduce(){
+    public void mensajeIntroduce() {
         System.out.print("Introduce una columna [0-6]: ");
     }
-    public void mensajePartida(Tablero tablero,int jugadas,int jugador,int columna,int fila){
-        System.out.println("\njugada " + (tablero.size() - jugadas) + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
+
+    public void mensajePartida(Tablero tablero, int jugadas, int jugador, int columna, int fila) {
+        System.out.println("\njugada " + jugadas + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
     }
-    public void validarColumnaNumerica(Exception e){
-        System.out.println("Solo vale una columna de 0 a 6: " + e);
+
+    public void validarColumnaNumerica(Exception e) {
+        System.out.println("debe ser una columna de 0 a 6: " + e);
+    }
+
+    public void mensajeFin(int jugador){
+        System.out.println("ha ganado: " + jugador);
     }
 
 }

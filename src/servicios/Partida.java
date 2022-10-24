@@ -4,21 +4,48 @@ import modelo.Tablero;
 
 public class Partida {
     private final Tablero tablero;
+
     public Partida(Tablero tablero) {
         this.tablero = tablero;
     }
 
     private final int IGUALDADES = 3;
 
-    public int jugadasTotales() {
-        return this.tablero.size();
+
+    public boolean jugada(int columna) {
+        boolean terminado = false;
+        if (this.tablero.getJugadas() < jugadasTotales() && -1 < columna && columna < this.tablero.getColumnas()) {
+            int jugador = 0;
+            if (this.tablero.getJugadas() % 2 == 0) jugador = 1;
+            else jugador = 2;
+            int fila = this.tablero.getFilas();
+            while (fila == this.tablero.getFilas() && fila != this.tablero.getFilas() - 1) {
+                fila = colocarFicha(columna, jugador);
+            }
+            terminado = comprobarEstado(jugador, fila, columna);
+            return terminado;
+        } else return true;
+    }
+
+    public void deshacer(){
+        this.tablero.deshacer();
+        comprobarEstado(this.tablero.lastFichaJugador(), this.tablero.lastFichaFila(), this.tablero.lastFichaColumna());
+    }
+
+    public void rehacer(){
+        this.tablero.rehacer();
+        comprobarEstado(this.tablero.lastFichaJugador(), this.tablero.lastFichaFila(), this.tablero.lastFichaColumna());
     }
 
     public Tablero getTablero() {
         return this.tablero;
     }
 
-    public int colocarFicha(int columna, int jugador) {
+    private int jugadasTotales() {
+        return this.tablero.size();
+    }
+
+    private int colocarFicha(int columna, int jugador) {
         int fila = this.tablero.getFilas();
         int filaA = 0;
         while (filaA < this.tablero.getFilas()) {
@@ -30,7 +57,8 @@ public class Partida {
             filaA++;
         }
         System.out.println("Columna " + columna + " llena");
-        return fila;
+        if (filaA == this.tablero.getFilas()) return filaA - 1;
+        else return fila;
     }
 
     private boolean comprobarL(int[] array, int jugador) {
@@ -45,7 +73,7 @@ public class Partida {
             if (iguales >= IGUALDADES) return true;
             pos++;
         }
-        System.out.println("igualdades = " + iguales);
+        //System.out.println("igualdades = " + iguales);
         return false;
     }
 
@@ -59,7 +87,7 @@ public class Partida {
                 columnaA--;
                 contador++;
                 if (contador == IGUALDADES) {
-                    System.out.println("cuatro en diagonal A");
+                    //System.out.println("cuatro en diagonal A");
                     return true;
                 }
             } else filaA = -1;
@@ -72,7 +100,7 @@ public class Partida {
                 columnaA++;
                 contador++;
                 if (contador == IGUALDADES) {
-                    System.out.println("cuatro en diagonal A");
+                    //System.out.println("cuatro en diagonal A");
                     return true;
                 }
             } else filaA = this.tablero.getFilas() + 1;
@@ -90,7 +118,7 @@ public class Partida {
                 columnaA++;
                 contador++;
                 if (contador == IGUALDADES) {
-                    System.out.println("cuatro en diagonal D");
+                    //System.out.println("cuatro en diagonal D");
                     return true;
                 }
             } else filaA = -1;
@@ -103,7 +131,7 @@ public class Partida {
                 columnaA--;
                 contador++;
                 if (contador == IGUALDADES) {
-                    System.out.println("cuatro en diagonal D");
+                    //System.out.println("cuatro en diagonal D");
                     return true;
                 }
             } else filaA = this.tablero.getFilas() + 1;
@@ -111,31 +139,32 @@ public class Partida {
         return false;
     }
 
-    public boolean comprobarEstado(int jugador, int fila, int columna) {
+    private boolean comprobarEstado(int jugador, int fila, int columna) {
         boolean cuatro;
         int[] horizontal = new int[this.tablero.getColumnas()];
-        System.out.print("fila " + fila + ":  ");
+        //System.out.print("fila " + fila + ":  ");
         for (int pos = 0; pos < this.tablero.getColumnas(); pos++) {
             if (this.tablero.getFicha(fila, pos) != null) horizontal[pos] = this.tablero.getJugadorEn(fila, pos);
             else horizontal[pos] = 0;
-            System.out.print(horizontal[pos] + " ");
+            //System.out.print(horizontal[pos] + " ");
         }
         cuatro = comprobarL(horizontal, jugador);
         if (!cuatro) {
             int[] vertical = new int[this.tablero.getFilas()];
-            System.out.print("columna " + columna + ":  ");
+            //System.out.print("columna " + columna + ":  ");
             for (int pos = 0; pos < this.tablero.getFilas(); pos++) {
                 if (this.tablero.getFicha(pos, columna) != null)
                     vertical[pos] = this.tablero.getJugadorEn(pos, columna);
                 else vertical[pos] = 0;
-                System.out.print(vertical[pos] + " ");
+                //System.out.print(vertical[pos] + " ");
             }
             cuatro = comprobarL(vertical, jugador);
         }
         if (!cuatro) cuatro = comprobarDA(jugador, fila, columna);
         if (!cuatro) cuatro = comprobarDD(jugador, fila, columna);
-        System.out.println("\tvictoria de " + jugador + " = " + cuatro);
-        System.out.println();
+        //System.out.println("\tvictoria de " + jugador + " = " + cuatro);
+        //System.out.println();
         return cuatro;
     }
+
 }
