@@ -34,6 +34,7 @@ public class CLI {
     public void jugar() {
         int columna = -1;
         boolean terminado = false;
+        int jugador = 0;
         while (!terminado) {
             vista.mostrar(this.partida.getTablero());
             try {
@@ -41,18 +42,19 @@ public class CLI {
             } catch (Exception e) {
                 this.vista.validarColumnaNumerica(e);
             }
+            jugador = this.partida.getTablero().jugador();
             terminado = partida.jugada(columna);
-            this.vista.mensajePartida(this.partida.getTablero(), this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
             this.partida.deshacer();
-            this.vista.mensajePartida(this.partida.getTablero(), this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
             this.partida.rehacer();
-            this.vista.mensajePartida(this.partida.getTablero(), this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
         }
         this.vista.mostrar(this.partida.getTablero());
-        this.vista.mensajeFin(this.partida.getTablero().jugador());
+        this.vista.mensajeFin(jugador);
     }
 
 }
