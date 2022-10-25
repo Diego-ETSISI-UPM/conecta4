@@ -1,6 +1,5 @@
 package consola;
 
-import modelo.Tablero;
 import servicios.Partida;
 
 import java.util.Random;
@@ -15,9 +14,8 @@ public class CLI {
         this.vista = vista;
     }
 
-    private int pedirColumna(Tablero tablero) {
+    private int pedirColumna() {
         int columna;
-        //this.vista.mostrar(tablero);
         Scanner teclado = new Scanner(System.in);
         do {
             this.vista.mensajeIntroduce();
@@ -26,7 +24,7 @@ public class CLI {
         return columna;
     }
 
-    private int pedirColumna() {
+    private int pedirColumnaAuto() {
         Random rnd = new Random();
         return rnd.nextInt(0, 7);
     }
@@ -34,15 +32,13 @@ public class CLI {
     public void jugar() {
         int columna = -1;
         boolean terminado = false;
-        int jugador = 0;
         while (!terminado) {
             vista.mostrar(this.partida.getTablero());
             try {
-                columna = pedirColumna(this.partida.getTablero());
+                columna = pedirColumna();
             } catch (Exception e) {
                 this.vista.validarColumnaNumerica(e);
             }
-            jugador = this.partida.getTablero().jugador();
             terminado = partida.jugada(columna);
             this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
@@ -54,7 +50,7 @@ public class CLI {
 
         }
         this.vista.mostrar(this.partida.getTablero());
-        this.vista.mensajeFin(jugador);
+        this.vista.mensajeFin(this.partida.getTablero().lastFichaJugador());
     }
 
 }
