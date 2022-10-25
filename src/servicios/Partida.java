@@ -3,19 +3,17 @@ package servicios;
 import modelo.Tablero;
 
 public class Partida {
+    private final int IGUALDADES = 3;
     private final Tablero tablero;
 
     public Partida(Tablero tablero) {
         this.tablero = tablero;
     }
 
-    private final int IGUALDADES = 3;
-
-
     public boolean jugada(int columna) {
-        boolean terminado = false;
+        boolean terminado;
         if (this.tablero.getJugadas() < jugadasTotales() && -1 < columna && columna < this.tablero.getColumnas()) {
-            int jugador = 0;
+            int jugador;
             if (this.tablero.getJugadas() % 2 == 0) jugador = 1;
             else jugador = 2;
             int fila = this.tablero.getFilas();
@@ -27,12 +25,12 @@ public class Partida {
         } else return true;
     }
 
-    public void deshacer(){
+    public void deshacer() {
         this.tablero.deshacer();
         comprobarEstado(this.tablero.lastFichaJugador(), this.tablero.lastFichaFila(), this.tablero.lastFichaColumna());
     }
 
-    public void rehacer(){
+    public void rehacer() {
         this.tablero.rehacer();
         comprobarEstado(this.tablero.lastFichaJugador(), this.tablero.lastFichaFila(), this.tablero.lastFichaColumna());
     }

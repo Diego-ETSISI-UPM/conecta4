@@ -24,7 +24,7 @@ public class Vista {
         System.out.print("Introduce una columna [0-6]: ");
     }
 
-    public void mensajePartida(Tablero tablero, int jugadas, int jugador, int columna, int fila) {
+    public void mensajePartida(int jugadas, int jugador, int columna, int fila) {
         System.out.println("\njugada " + jugadas + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
     }
 
@@ -32,7 +32,7 @@ public class Vista {
         System.out.println("debe ser una columna de 0 a 6: " + e);
     }
 
-    public void mensajeFin(int jugador){
+    public void mensajeFin(int jugador) {
         System.out.println("ha ganado: " + jugador);
     }
 

@@ -3,7 +3,7 @@ package modelo;
 public class Tablero {
     private final int FILAS = 6;
     private final int COLUMNAS = 7;
-    private Ficha[][] tablero = new Ficha[FILAS][COLUMNAS];
+    private final Ficha[][] tablero = new Ficha[FILAS][COLUMNAS];
     private Ficha lastFicha = new Ficha();
     private int jugada = 0;
 
@@ -15,38 +15,38 @@ public class Tablero {
         jugada++;
     }
 
-    public int lastFichaJugador(){
+    public int lastFichaJugador() {
         return this.lastFicha.getJugador();
     }
 
-    public int lastFichaFila(){
+    public int lastFichaFila() {
         return this.lastFicha.getFila();
     }
 
-    public int lastFichaColumna(){
+    public int lastFichaColumna() {
         return this.lastFicha.getColumna();
     }
 
-    public void deshacer(){
+    public void deshacer() {
         this.tablero[this.lastFicha.getFila()][this.lastFicha.getColumna()] = null;
         jugada--;
     }
 
-    public void rehacer(){
+    public void rehacer() {
         this.tablero[this.lastFicha.getFila()][this.lastFicha.getColumna()] = lastFicha;
         jugada++;
     }
 
-    public int getJugadas(){
+    public int getJugadas() {
         return jugada;
     }
 
-    public int jugador(){
+    public int jugador() {
         if (jugada % 2 == 0) return 1;
         else return 2;
     }
 
-    public int getFila(){
+    public int getFila() {
         return this.lastFicha.getFila();
     }
 

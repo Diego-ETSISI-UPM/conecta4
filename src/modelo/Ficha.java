@@ -4,7 +4,6 @@ public class Ficha {
     private int jugador;
     private int fila;
     private int columna;
-
     private int jugada;
 
     public void colocar(int jugador, int fila, int columna, int jugada) {
