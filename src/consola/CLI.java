@@ -42,13 +42,13 @@ public class CLI {
                 this.vista.validarColumnaNumerica(e);
             }
             terminado = partida.jugada(columna);
-            this.vista.mensajePartida(this.partida.getTablero(), this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida(this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
             this.partida.deshacer();
-            this.vista.mensajePartida(this.partida.getTablero(), this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida(this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
             this.partida.rehacer();
-            this.vista.mensajePartida(this.partida.getTablero(), this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida(this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
         }
         this.vista.mostrar(this.partida.getTablero());
