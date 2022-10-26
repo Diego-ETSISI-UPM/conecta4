@@ -33,7 +33,7 @@ public class Vista {
     }
 
     public void mensajeFin(int jugador) {
-        System.out.println("ha ganado: " + jugador);
+        System.out.println("ha ganado el jugador: " + jugador);
     }
 
 }

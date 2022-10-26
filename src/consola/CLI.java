@@ -1,6 +1,5 @@
 package consola;
 
-import modelo.Tablero;
 import servicios.Partida;
 
 import java.util.Random;
@@ -15,9 +14,8 @@ public class CLI {
         this.vista = vista;
     }
 
-    private int pedirColumna(Tablero tablero) {
+    private int pedirColumna() {
         int columna;
-        //this.vista.mostrar(tablero);
         Scanner teclado = new Scanner(System.in);
         do {
             this.vista.mensajeIntroduce();
@@ -26,7 +24,7 @@ public class CLI {
         return columna;
     }
 
-    private int pedirColumna() {
+    private int pedirColumnaAuto() {
         Random rnd = new Random();
         return rnd.nextInt(0, 7);
     }
@@ -37,21 +35,25 @@ public class CLI {
         while (!terminado) {
             vista.mostrar(this.partida.getTablero());
             try {
-                columna = pedirColumna(this.partida.getTablero());
+                columna = pedirColumna();
             } catch (Exception e) {
                 this.vista.validarColumnaNumerica(e);
             }
             terminado = partida.jugada(columna);
-            this.vista.mensajePartida(this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+
+            if (!terminado) terminado = partida.jugada(pedirColumnaAuto());
+            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
             this.partida.deshacer();
-            this.vista.mensajePartida(this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
             this.partida.rehacer();
-            this.vista.mensajePartida(this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
         }
         this.vista.mostrar(this.partida.getTablero());
-        this.vista.mensajeFin(this.partida.getTablero().jugador());
+        this.vista.mensajeFin(this.partida.getTablero().lastFichaJugador());
     }
+
 }
