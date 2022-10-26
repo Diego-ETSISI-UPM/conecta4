@@ -54,5 +54,4 @@ public class CLI {
         this.vista.mostrar(this.partida.getTablero());
         this.vista.mensajeFin(this.partida.getTablero().jugador());
     }
-
 }
