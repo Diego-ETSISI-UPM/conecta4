@@ -4,13 +4,11 @@ public class Ficha {
     private int jugador;
     private int fila;
     private int columna;
-    private int jugada;
 
-    public void colocar(int jugador, int fila, int columna, int jugada) {
+    public void colocar(int jugador, int fila, int columna) {
         this.jugador = jugador;
         this.fila = fila;
         this.columna = columna;
-        this.jugada = jugada;
     }
 
     public int getJugador() {
