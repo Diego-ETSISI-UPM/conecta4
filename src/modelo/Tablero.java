@@ -9,10 +9,10 @@ public class Tablero {
 
     public void colocarFicha(int fila, int columna, int jugador) {
         Ficha ficha = new Ficha();
-        ficha.colocar(jugador, fila, columna, jugada);
+        ficha.colocar(jugador, fila, columna);
         this.tablero[fila][columna] = ficha;
-        lastFicha = ficha;
-        jugada++;
+        this.lastFicha = ficha;
+        this.jugada++;
     }
 
     public int lastFichaJugador() {
