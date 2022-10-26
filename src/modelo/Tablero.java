@@ -27,17 +27,7 @@ public class Tablero {
         return this.lastFicha.getColumna();
     }
 
-    public void deshacer() {
-        this.tablero[this.lastFicha.getFila()][this.lastFicha.getColumna()] = null;
-        jugada--;
-    }
-
-    public void rehacer() {
-        this.tablero[this.lastFicha.getFila()][this.lastFicha.getColumna()] = lastFicha;
-        jugada++;
-    }
-
-    public int getJugadas() {
+    public int getJugadaActual() {
         return jugada;
     }
 
@@ -54,7 +44,7 @@ public class Tablero {
         return this.tablero[fila][columna];
     }
 
-    public int size() {
+    public int jugadasTotales() {
         return this.FILAS * this.COLUMNAS;
     }
 

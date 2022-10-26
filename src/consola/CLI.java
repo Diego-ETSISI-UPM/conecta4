@@ -2,7 +2,6 @@ package consola;
 
 import servicios.Partida;
 
-import java.util.Random;
 import java.util.Scanner;
 
 public class CLI {
@@ -24,36 +23,20 @@ public class CLI {
         return columna;
     }
 
-    private int pedirColumnaAuto() {
-        Random rnd = new Random();
-        return rnd.nextInt(0, 7);
-    }
-
     public void jugar() {
         int columna = -1;
-        boolean terminado = false;
-        while (!terminado) {
+        while (this.partida.getTablero().getJugadaActual()<this.partida.getTablero().jugadasTotales()) {
             vista.mostrar(this.partida.getTablero());
             try {
                 columna = pedirColumna();
             } catch (Exception e) {
                 this.vista.validarColumnaNumerica(e);
             }
-            terminado = partida.jugada(columna);
-            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
-
-            if (!terminado) terminado = partida.jugada(pedirColumnaAuto());
-            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
-
-            this.partida.deshacer();
-            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
-
-            this.partida.rehacer();
-            this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            partida.jugada(columna);
+            this.vista.mensajePartida( this.partida.getTablero().getJugadaActual(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
         }
         this.vista.mostrar(this.partida.getTablero());
-        this.vista.mensajeFin(this.partida.getTablero().lastFichaJugador());
     }
 
 }

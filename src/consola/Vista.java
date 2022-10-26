@@ -32,8 +32,4 @@ public class Vista {
         System.out.println("debe ser una columna de 0 a 6: " + e);
     }
 
-    public void mensajeFin(int jugador) {
-        System.out.println("ha ganado el jugador: " + jugador);
-    }
-
 }
