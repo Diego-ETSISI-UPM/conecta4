@@ -3,7 +3,6 @@ package servicios;
 import modelo.Tablero;
 
 public class Partida {
-    private final int IGUALDADES = 3;
     private final Tablero tablero;
 
     public Partida(Tablero tablero) {
@@ -15,8 +14,7 @@ public class Partida {
             int jugador;
             if (this.tablero.getJugadaActual() % 2 == 0) jugador = 1;
             else jugador = 2;
-            int fila = this.tablero.getFilas();
-            fila = colocarFicha(columna, jugador);
+            colocarFicha(columna, jugador);
         }
     }
 
@@ -28,20 +26,14 @@ public class Partida {
         return this.tablero.jugadasTotales();
     }
 
-    private int colocarFicha(int columna, int jugador) {
-        int fila = this.tablero.getFilas();
+    private void colocarFicha(int columna, int jugador) {
         int filaA = 0;
         while (filaA < this.tablero.getFilas()) {
             if (this.tablero.getFicha(filaA, columna) == null) {
                 this.tablero.colocarFicha(filaA, columna, jugador);
-                fila = filaA;
-                return fila;
             }
             filaA++;
         }
-        System.out.println("Columna " + columna + " llena");
-        if (filaA == this.tablero.getFilas()) return filaA - 1;
-        else return fila;
     }
 
 }
