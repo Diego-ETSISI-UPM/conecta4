@@ -42,7 +42,7 @@ public class CLI {
             terminado = partida.jugada(columna);
             this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
-            terminado = partida.jugada(pedirColumnaAuto());
+            if (!terminado) terminado = partida.jugada(pedirColumnaAuto());
             this.vista.mensajePartida( this.partida.getTablero().getJugadas(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
             this.partida.deshacer();
