@@ -27,6 +27,10 @@ public class Tablero {
         return this.lastFicha.getFila();
     }
 
+    public int getJugadas() {
+        return jugada;
+    }
+
     public Ficha getFicha(int fila, int columna) {
         return this.tablero[fila][columna];
     }
