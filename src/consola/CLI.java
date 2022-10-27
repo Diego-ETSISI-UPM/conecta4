@@ -25,15 +25,15 @@ public class CLI {
 
     public void jugar() {
         int columna = -1;
-        while (this.partida.getTablero().getJugadaActual()<this.partida.getTablero().jugadasTotales()) {
+        while (this.partida.getTablero().getJugadaActual() < this.partida.getTablero().jugadasTotales()) {
             vista.mostrar(this.partida.getTablero());
             try {
                 columna = pedirColumna();
+                partida.jugada(columna);
             } catch (Exception e) {
                 this.vista.validarColumnaNumerica(e);
             }
-            partida.jugada(columna);
-            this.vista.mensajePartida( this.partida.getTablero().getJugadaActual(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida(this.partida.getTablero().getJugadaActual(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
 
         }
         this.vista.mostrar(this.partida.getTablero());

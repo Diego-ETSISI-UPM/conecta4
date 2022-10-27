@@ -19,21 +19,8 @@ public class Tablero {
         return this.lastFicha.getJugador();
     }
 
-    public int lastFichaFila() {
-        return this.lastFicha.getFila();
-    }
-
-    public int lastFichaColumna() {
-        return this.lastFicha.getColumna();
-    }
-
     public int getJugadaActual() {
         return jugada;
-    }
-
-    public int jugador() {
-        if (jugada % 2 == 0) return 1;
-        else return 2;
     }
 
     public int getFila() {
@@ -54,10 +41,6 @@ public class Tablero {
 
     public int getColumnas() {
         return this.COLUMNAS;
-    }
-
-    public int getJugadorEn(int fila, int columna) {
-        return this.tablero[fila][columna].getJugador();
     }
 
 }
