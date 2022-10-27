@@ -14,7 +14,7 @@ public class Partida {
             int jugador;
             if (this.tablero.getJugadaActual() % 2 == 0) jugador = 1;
             else jugador = 2;
-            colocarFicha(columna, jugador);
+            this.colocarFicha(columna, jugador);
         }
     }
 
@@ -26,13 +26,21 @@ public class Partida {
         return this.tablero.jugadasTotales();
     }
 
-    private void colocarFicha(int columna, int jugador) {
-        int filaA = 0;
-        while (filaA < this.tablero.getFilas()) {
+    private int colocarFicha(int columna, int jugador) {
+        int fila = this.tablero.getFilas();
+        int filaA;
+        for(filaA = 0; filaA < this.tablero.getFilas(); ++filaA) {
             if (this.tablero.getFicha(filaA, columna) == null) {
                 this.tablero.colocarFicha(filaA, columna, jugador);
+                return filaA;
             }
-            filaA++;
+        }
+
+        System.out.println("Columna " + columna + " llena");
+        if (filaA == this.tablero.getFilas()) {
+            return filaA - 1;
+        } else {
+            return fila;
         }
     }
 
