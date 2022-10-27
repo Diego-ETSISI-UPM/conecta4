@@ -19,6 +19,7 @@ public class Partida {
                 fila = colocarFicha(columna, jugador);
             }
         }
+        
     }
 
     public Tablero getTablero() {

@@ -31,6 +31,7 @@ public class CLI {
             try {
                 columna = pedirColumna();
                 //partida.jugada(columna);
+
             } catch (Exception e) {
                 this.vista.validarColumnaNumerica(e);
             }

@@ -8,6 +8,7 @@ public class Tablero {
     private int jugada = 0;
 
     public void colocarFicha(int fila, int columna, int jugador) {
+
         Ficha ficha = new Ficha();
         ficha.colocar(jugador, fila, columna);
         this.tablero[fila][columna] = ficha;
