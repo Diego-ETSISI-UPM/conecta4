@@ -6,7 +6,6 @@ public class Ficha {
     private int columna;
 
     public void colocar(int jugador, int fila, int columna) {
-
         this.jugador = jugador;
         this.fila = fila;
         this.columna = columna;
