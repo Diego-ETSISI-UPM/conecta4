@@ -17,7 +17,7 @@ public class CLI {
         int columna;
         Scanner teclado = new Scanner(System.in);
         do {
-            this.vista.mensajeIntroduce();
+            this.vista. mensajeIntroduce();
             columna = teclado.nextInt();
         } while (columna < 0 || columna > 6);
         return columna;
@@ -35,7 +35,7 @@ public class CLI {
                 this.vista.validarColumnaNumerica(e);
             }
 
-            this.vista.mensajePartida(this.partida.getTablero().getJugadaActual(), this.partida.getTablero().lastFichaJugador(), columna, this.partida.getTablero().getFila());
+            this.vista.mensajePartida(this.partida.getTablero().getJugadaActual(), this.partida.getTablero().ultimoJugador(), columna, this.partida.getTablero().getFila());
 
         }
         this.vista.mostrar(this.partida.getTablero());
