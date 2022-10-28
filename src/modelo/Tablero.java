@@ -4,19 +4,11 @@ public class Tablero {
     private final int FILAS = 6;
     private final int COLUMNAS = 7;
     private final Ficha[][] tablero = new Ficha[FILAS][COLUMNAS];
-    private Ficha lastFicha = new Ficha();
+    private Ficha ultimaFicha = new Ficha();
     private int jugada = 0;
 
-    public void colocarFicha(int fila, int columna, int jugador) {
-        Ficha ficha = new Ficha();
-        ficha.colocar(jugador, fila, columna);
-        this.tablero[fila][columna] = ficha;
-        this.lastFicha = ficha;
-        this.jugada++;
-    }
-
-    public int lastFichaJugador() {
-        return this.lastFicha.getJugador();
+    public int ultimoJugador() {
+        return this.ultimaFicha.getJugador();
     }
 
     public int getJugadaActual() {
@@ -24,7 +16,7 @@ public class Tablero {
     }
 
     public int getFila() {
-        return this.lastFicha.getFila();
+        return this.ultimaFicha.getFila();
     }
 
     public Ficha getFicha(int fila, int columna) {
@@ -43,4 +35,11 @@ public class Tablero {
         return this.COLUMNAS;
     }
 
+    public void colocarFicha(int fila, int columna, int jugador) {
+        Ficha ficha = new Ficha();
+        ficha.colocar(jugador, fila, columna);
+        this.tablero[fila][columna] = ficha;
+        this.ultimaFicha = ficha;
+        this.jugada++;
+    }
 }
