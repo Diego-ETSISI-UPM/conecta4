@@ -9,6 +9,14 @@ public class Partida {
         this.tablero = tablero;
     }
 
+    public Tablero getTablero() {
+        return this.tablero;
+    }
+
+    private int jugadasTotales() {
+        return this.tablero.jugadasTotales();
+    }
+
     public void jugada(int columna) {
         if (this.tablero.getJugadaActual() < jugadasTotales() && -1 < columna && columna < this.tablero.getColumnas()) {
             int jugador;
@@ -16,14 +24,6 @@ public class Partida {
             else jugador = 2;
             this.colocarFicha(columna, jugador);
         }
-    }
-
-    public Tablero getTablero() {
-        return this.tablero;
-    }
-
-    private int jugadasTotales() {
-        return this.tablero.jugadasTotales();
     }
 
     private int colocarFicha(int columna, int jugador) {
