@@ -16,5 +16,7 @@ public class ServicioPartida {
     public boolean hacerJugadaNueva(int columna) {
         return this.tablero.jugadaNueva(columna);
     }
-
+    public void reiniciar(){
+        this.tablero.borrar();
+    }
 }

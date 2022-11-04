@@ -19,4 +19,7 @@ public class Ficha {
     public int getColumna() {
         return this.columna;
     }
+    public void setJugador(int jugador){
+        this.jugador=jugador;
+    }
 }

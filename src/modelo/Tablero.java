@@ -13,6 +13,11 @@ public class Tablero {
         this.lastFicha = new Ficha(0,0,0,0);
         this.jugadasHechas = 0;
     }
+    public void borrar() {
+       this.tablero = new Ficha[FILAS][COLUMNAS];
+        this.lastFicha = new Ficha(0,0,0,0);
+        this.jugadasHechas = 0;
+    }
 
     public boolean comprobarColumnaLlena(int columna) {
         int fila = 0;
@@ -60,7 +65,7 @@ public class Tablero {
     }
 
 
-    private boolean comprobarL(int[] array, int jugador) {
+    private boolean comprobarGanadorEnLinea(int[] array, int jugador) {
         int contador = 0;
         int iguales = 0;
         int pos = 0;
@@ -75,7 +80,7 @@ public class Tablero {
         return false;
     }
 
-    private boolean comprobarDA(int jugador, int fila, int columna) {
+    private boolean comprobarGanadorDiagonalAscendente(int jugador, int fila, int columna) {
         int contador = 0;
         int filaA = fila - 1;
         int columnaA = columna - 1;
@@ -104,7 +109,7 @@ public class Tablero {
         return false;
     }
 
-    private boolean comprobarDD(int jugador, int fila, int columna) {
+    private boolean comprobarGanadorDescendente(int jugador, int fila, int columna) {
         int contador = 0;
         int filaA = fila - 1;
         int columnaA = columna + 1;
@@ -140,7 +145,7 @@ public class Tablero {
             if (this.getFicha(fila, pos) != null) horizontal[pos] = this.getJugadorEn(fila, pos);
             else horizontal[pos] = 0;
         }
-        cuatro = comprobarL(horizontal, jugador);
+        cuatro = comprobarGanadorEnLinea(horizontal, jugador);
         if (!cuatro) {
             int[] vertical = new int[this.getFilas()];
             for (int pos = 0; pos < this.getFilas(); pos++) {
@@ -148,10 +153,10 @@ public class Tablero {
                     vertical[pos] = this.getJugadorEn(pos, columna);
                 else vertical[pos] = 0;
             }
-            cuatro = comprobarL(vertical, jugador);
+            cuatro = comprobarGanadorEnLinea(vertical, jugador);
         }
-        if (!cuatro) cuatro = comprobarDA(jugador, fila, columna);
-        if (!cuatro) cuatro = comprobarDD(jugador, fila, columna);
+        if (!cuatro) cuatro = comprobarGanadorDiagonalAscendente(jugador, fila, columna);
+        if (!cuatro) cuatro = comprobarGanadorDescendente(jugador, fila, columna);
         return cuatro;
     }
 

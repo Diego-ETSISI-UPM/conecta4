@@ -34,6 +34,7 @@ public class CLI {
         }
         this.vista.mostrar(this.partida.getTablero());
         this.vista.mensajeHayGanador(this.partida.getTablero().lastFichaJugador());
+        this.partida.reiniciar();
     }
 
     public void procesarComando() {
