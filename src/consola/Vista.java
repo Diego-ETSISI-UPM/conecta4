@@ -4,7 +4,6 @@ import modelo.Tablero;
 
 public class Vista {
     public void mostrar(Tablero tablero) {
-
         System.out.println("\n\tcolumnas:\t0\t1\t2\t3\t4\t5\t6\t");
         System.out.println("\t--\t--\t--\t--\t--\t--\t--\t--\t--\t--");
         int filas = tablero.getFilas();
@@ -25,12 +24,21 @@ public class Vista {
         System.out.print("Introduce una columna [0-6]: ");
     }
 
-    public void mensajePartida(int jugadas, int jugador, int columna, int fila) {
-        System.out.println("\njugada " + jugadas + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
+    public void mensajeJugada(int jugada, int jugador, int columna, int fila) {
+        System.out.println("\njugada " + jugada + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
     }
 
-    public void validarColumnaNumerica(Exception e) {
-        System.out.println("debe ser una columna de 0 a 6: " + e);
+    public void mensajeHayGanador(int jugador) {      //este metodo se llamaba mensajeFin, pero creo q se deberia llamara asi
+        System.out.println("ha ganado el jugador: " + jugador);//porque deberiamos tener otro q se llamase mensajeNoHayGandor
+    }
+    public void mensajeNoHayGanador(){
+        System.out.println("no hay ganador ");
     }
 
+    public void mensajeColumnaLlena() {
+        System.out.print("Columna llena!");
+    }
+    public void muestraMensaje(String mensaje){
+        System.out.println(mensaje);
+    }
 }
