@@ -42,6 +42,7 @@ public class Tablero {
             if (this.getJugadasHechas() % 2 == 0) jugador = 1;
             else jugador = 2;
             int fila = this.colocarFicha(columna, jugador);
+            if(jugadasHechas==this.getJugadasTotales())return true;
             return this.comprobarEstado(jugador, fila, columna);
         } else return true;
     }
