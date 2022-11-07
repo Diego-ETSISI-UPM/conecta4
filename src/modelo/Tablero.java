@@ -110,7 +110,7 @@ public class Tablero {
         return false;
     }
 
-    private boolean comprobarGanadorDescendente(int jugador, int fila, int columna) {
+    private boolean comprobarGanadorDiagonalDescendente(int jugador, int fila, int columna) {
         int contador = 0;
         int filaA = fila - 1;
         int columnaA = columna + 1;
@@ -157,7 +157,7 @@ public class Tablero {
             cuatro = comprobarGanadorEnLinea(vertical, jugador);
         }
         if (!cuatro) cuatro = comprobarGanadorDiagonalAscendente(jugador, fila, columna);
-        if (!cuatro) cuatro = comprobarGanadorDescendente(jugador, fila, columna);
+        if (!cuatro) cuatro = comprobarGanadorDiagonalDescendente(jugador, fila, columna);
         return cuatro;
     }
 
