@@ -16,6 +16,11 @@ public class ServicioPartida {
     public boolean hacerJugadaNueva(int columna) {
         return this.tablero.jugadaNueva(columna);
     }
+
+    public boolean comprobartableroCompleto() {
+        return (this.tablero.getJugadasHechas() == this.tablero.getJugadasTotales());
+    }
+
     public void reiniciar(){
         this.tablero.borrar();
     }
