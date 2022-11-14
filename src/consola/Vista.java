@@ -28,8 +28,8 @@ public class Vista {
         System.out.println("\njugada " + jugada + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
     }
 
-    public void mensajeHayGanador(int jugador) {      //este metodo se llamaba mensajeFin, pero creo q se deberia llamara asi
-        System.out.println("ha ganado el jugador: " + jugador);//porque deberiamos tener otro q se llamase mensajeNoHayGandor
+    public void mensajeHayGanador(int jugador) {
+        System.out.println("ha ganado el jugador: " + jugador);
     }
     public void mensajeNoHayGanador(){
         System.out.println("no hay ganador ");
