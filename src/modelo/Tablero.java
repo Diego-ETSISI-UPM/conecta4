@@ -1,70 +1,75 @@
 package modelo;
 
-public class Tablero {
+public class Tablero implements Memorable {
     private final int IGUALDADES = 3;
     private final int FILAS = 6;
     private final int COLUMNAS = 7;
-    private Ficha[][] tablero;
+    private final Ficha[][] tablero = new Ficha[FILAS][COLUMNAS];
     private Ficha lastFicha;
     private int jugadasHechas;
+    private TableroObserver tableroObserver;
 
-    public Tablero() {
-        this.tablero = new Ficha[FILAS][COLUMNAS];
-        this.lastFicha = new Ficha(0,0,0,0);
-        this.jugadasHechas = 0;
-    }
-    public void borrar() {
-       this.tablero = new Ficha[FILAS][COLUMNAS];
-        this.lastFicha = new Ficha(0,0,0,0);
-        this.jugadasHechas = 0;
-    }
-
-    public boolean comprobarColumnaLlena(int columna) {
-        int fila = 0;
-        while (fila < this.getFilas()) {
-            if (this.getFicha(fila, columna) == null) {
-                return false;
-            }
-            fila++;
-        }
-        return true;
+    public void setTableroObserver(TableroObserver tableroObserver) {
+        this.tableroObserver = tableroObserver;
     }
 
     public boolean jugadaNueva(int columna) {
-        if (!(columna >= 0 && columna < COLUMNAS)) {
-            throw new IllegalArgumentException("columna " + columna + " no es válida, debe ser entre 0 y " + (COLUMNAS - 1));
-        }
-        if (comprobarColumnaLlena(columna)) {
-            throw new IllegalArgumentException("columna " + columna + " llena");
-        }
-        if (this.getJugadasHechas() < this.getJugadasTotales()) {
-            int jugador;
-            if (this.getJugadasHechas() % 2 == 0) jugador = 1;
-            else jugador = 2;
-            int fila = this.colocarFicha(columna, jugador);
-            if(this.jugadasHechas == this.getJugadasTotales() ) return true;
-            return this.comprobarEstado(jugador, fila, columna);
-        } else return true;
-    }
-
-    public int colocarFicha(int columna, int jugador) {
-        int fila = this.getFilas();
-        int filaA = 0;
-        while (filaA < this.getFilas()) {
-            if (this.getFicha(filaA, columna) == null) {
-                fila = filaA;
-                this.jugadasHechas++;
+        int fila = this.encontrarFila(columna);
+        int jugador = this.jugadorActual();
+        if (fila == FILAS) return false;
+        else {
+            if (this.jugadasHechas < this.getJugadasTotales()) {
                 Ficha ficha = new Ficha(jugador, fila, columna, this.jugadasHechas);
                 this.tablero[fila][columna] = ficha;
                 lastFicha = ficha;
-                return fila;
+                this.jugadasHechas++;
             }
-            filaA++;
+            this.tableroObserver.mostrarEstado(this.tablero);
+            this.tableroObserver.mostrarMensajeJugada(this.jugadasHechas, jugador, columna, fila);
+            if (comprobarEstado(jugador, fila, columna)) {
+                this.tableroObserver.mostrarMensajeGanador(jugador);
+                this.borrar();
+            }
+            if (this.jugadasHechas == this.getJugadasTotales()) {
+                this.tableroObserver.mostrarMensajeTableroLleno();
+                this.borrar();
+            }
+            return true;
         }
-        if (filaA == this.getFilas()) return filaA - 1;
-        else return fila;
     }
 
+    private int encontrarFila(int columna) {
+        int fila = 0;
+        while (fila < FILAS && this.getFicha(fila, columna) != null) fila++;
+        return fila;
+    }
+
+    private int jugadorActual() {
+        if (this.jugadasHechas % 2 == 0) return 1;
+        else return 2;
+    }
+
+    public boolean comprobarEstado(int jugador, int fila, int columna) {
+        boolean cuatro;
+        int[] horizontal = new int[COLUMNAS];
+        for (int pos = 0; pos < COLUMNAS; pos++) {
+            if (this.getFicha(fila, pos) != null) horizontal[pos] = this.getJugadorEn(fila, pos);
+            else horizontal[pos] = 0;
+        }
+        cuatro = comprobarGanadorEnLinea(horizontal, jugador);
+        if (!cuatro) {
+            int[] vertical = new int[FILAS];
+            for (int pos = 0; pos < FILAS; pos++) {
+                if (this.getFicha(pos, columna) != null)
+                    vertical[pos] = this.getJugadorEn(pos, columna);
+                else vertical[pos] = 0;
+            }
+            cuatro = comprobarGanadorEnLinea(vertical, jugador);
+        }
+        if (!cuatro) cuatro = comprobarGanadorDiagonalAscendente(jugador, fila, columna);
+        if (!cuatro) cuatro = comprobarGanadroDiagonalDescendente(jugador, fila, columna);
+        return cuatro;
+    }
 
     private boolean comprobarGanadorEnLinea(int[] array, int jugador) {
         int contador = 0;
@@ -97,7 +102,7 @@ public class Tablero {
         }
         filaA = fila + 1;
         columnaA = columna + 1;
-        while (filaA < this.getFilas() && columnaA < this.getColumnas() && this.getFicha(filaA, columnaA) != null) {
+        while (filaA < FILAS && columnaA < COLUMNAS && this.getFicha(filaA, columnaA) != null) {
             if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
                 filaA++;
                 columnaA++;
@@ -105,16 +110,16 @@ public class Tablero {
                 if (contador == IGUALDADES) {
                     return true;
                 }
-            } else filaA = this.getFilas() + 1;
+            } else filaA = FILAS + 1;
         }
         return false;
     }
 
-    private boolean comprobarGanadorDiagonalDescendente(int jugador, int fila, int columna) {
+    private boolean comprobarGanadroDiagonalDescendente(int jugador, int fila, int columna) {
         int contador = 0;
         int filaA = fila - 1;
         int columnaA = columna + 1;
-        while (filaA >= 0 && columnaA < this.getColumnas() && this.getFicha(filaA, columnaA) != null) {
+        while (filaA >= 0 && columnaA < COLUMNAS && this.getFicha(filaA, columnaA) != null) {
             if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
                 filaA--;
                 columnaA++;
@@ -126,7 +131,7 @@ public class Tablero {
         }
         filaA = fila + 1;
         columnaA = columna - 1;
-        while (filaA < this.getFilas() && columnaA >= 0 && this.getFicha(filaA, columnaA) != null) {
+        while (filaA < FILAS && columnaA >= 0 && this.getFicha(filaA, columnaA) != null) {
             if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
                 filaA++;
                 columnaA--;
@@ -134,66 +139,55 @@ public class Tablero {
                 if (contador == IGUALDADES) {
                     return true;
                 }
-            } else filaA = this.getFilas() + 1;
+            } else filaA = FILAS + 1;
         }
         return false;
     }
 
-    public boolean comprobarEstado(int jugador, int fila, int columna) {
-        boolean cuatro;
-        int[] horizontal = new int[this.getColumnas()];
-        for (int pos = 0; pos < this.getColumnas(); pos++) {
-            if (this.getFicha(fila, pos) != null) horizontal[pos] = this.getJugadorEn(fila, pos);
-            else horizontal[pos] = 0;
-        }
-        cuatro = comprobarGanadorEnLinea(horizontal, jugador);
-        if (!cuatro) {
-            int[] vertical = new int[this.getFilas()];
-            for (int pos = 0; pos < this.getFilas(); pos++) {
-                if (this.getFicha(pos, columna) != null)
-                    vertical[pos] = this.getJugadorEn(pos, columna);
-                else vertical[pos] = 0;
-            }
-            cuatro = comprobarGanadorEnLinea(vertical, jugador);
-        }
-        if (!cuatro) cuatro = comprobarGanadorDiagonalAscendente(jugador, fila, columna);
-        if (!cuatro) cuatro = comprobarGanadorDiagonalDescendente(jugador, fila, columna);
-        return cuatro;
-    }
-
-    public int lastFichaJugador() {
-        return this.lastFicha.getJugador();
-    }
-
-    public int lastFichaFila() {
-        return this.lastFicha.getFila();
-    }
-
-    public int lastFichaColumna() {
-        return this.lastFicha.getColumna();
-    }
-
-    public Ficha getFicha(int fila, int columna) {
+    private Ficha getFicha(int fila, int columna) {
         return this.tablero[fila][columna];
     }
 
-    public int getJugadorEn(int fila, int columna) {
+    private int getJugadorEn(int fila, int columna) {
         return this.tablero[fila][columna].getJugador();
     }
 
-    public int getJugadasHechas() {
-        return this.jugadasHechas;
+    public void borrar() {
+        for (int fila = 0; fila < FILAS; fila++) {
+            for (int columna = 0; columna < COLUMNAS; columna++) {
+                tablero[fila][columna] = null;
+            }
+        }
+        this.lastFicha = new Ficha(0, 0, 0, 0);
+        this.jugadasHechas = 0;
+    }
+
+    public Ficha getLastFicha() {
+        return this.lastFicha;
     }
 
     public int getJugadasTotales() {
         return this.FILAS * this.COLUMNAS;
     }
 
-    public int getFilas() {
-        return this.FILAS;
-    }
-
     public int getColumnas() {
         return this.COLUMNAS;
     }
+
+    @Override
+    public Memento createMemento() {
+        return new Memento(this.tablero, this.lastFicha, this.jugadasHechas);
+    }
+
+    @Override
+    public void restoreMemento(Memento memento) {
+        for (int fila = 0; fila < FILAS; fila++) {
+            for (int columna = 0; columna < COLUMNAS; columna++)
+                this.tablero[fila][columna] = memento.getMementoTablero()[fila][columna];
+        }
+        this.jugadasHechas = memento.getMementoJugadasHechas();
+        this.lastFicha = new Ficha(memento.getMementoLastFicha().getJugador(), memento.getMementoLastFicha().getFila(), memento.getMementoLastFicha().getColumna(), memento.getMementoLastFicha().getJugada());
+        this.tableroObserver.mostrarEstado(this.tablero);
+    }
+
 }

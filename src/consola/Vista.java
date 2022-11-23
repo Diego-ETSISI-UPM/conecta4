@@ -1,18 +1,24 @@
 package consola;
 
+import modelo.Ficha;
 import modelo.Tablero;
+import modelo.TableroObserver;
 
-public class Vista {
-    public void mostrar(Tablero tablero) {
+public class Vista implements TableroObserver {
+    public Vista(Tablero tablero) {
+        tablero.setTableroObserver(this);
+    }
+
+    @Override
+    public void mostrarEstado(Ficha[][] tablero) {
         System.out.println("\n\tcolumnas:\t0\t1\t2\t3\t4\t5\t6\t");
         System.out.println("\t--\t--\t--\t--\t--\t--\t--\t--\t--\t--");
-        int filas = tablero.getFilas();
-        int columnas = tablero.getColumnas();
-        for (int fila = filas - 1; fila > -1; fila--) {
+        for (int fila = 5; fila > -1; fila--) {
             System.out.print("\tfila: " + fila + " ");
-            for (int columna = 0; columna < columnas; columna++) {
-                if (tablero.getFicha(fila, columna) != null)
-                    System.out.print("\t" + tablero.getFicha(fila, columna).getJugador());
+            for (int columna = 0; columna < 7; columna++) {
+                Ficha ficha = tablero[fila][columna];
+                if (ficha != null)
+                    System.out.print("\t" + ficha.getJugador());
                 else System.out.print("\t");
             }
             System.out.println();
@@ -20,25 +26,28 @@ public class Vista {
         System.out.println();
     }
 
-    public void mensajeIntroduce() {
-        System.out.print("Introduce una columna [0-6]: ");
+    @Override
+    public void mostrarMensajeTableroLleno() {
+        System.out.println("partida completa");
     }
 
-    public void mensajeJugada(int jugada, int jugador, int columna, int fila) {
-        System.out.println("\njugada " + jugada + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
-    }
-
-    public void mensajeHayGanador(int jugador) {
+    @Override
+    public void mostrarMensajeGanador(int jugador) {
         System.out.println("ha ganado el jugador: " + jugador);
     }
-    public void mensajeNoHayGanador(){
-        System.out.println("no hay ganador ");
+
+    @Override
+    public void mostrarMensajeJugada(int jugada, int jugador, int columna, int fila) {
+        System.out.println("\njugada " + jugada + ": jugó el jugador " + jugador + " en columna " + columna + " fila " + fila);
     }
 
-    public void mensajeColumnaLlena() {
-        System.out.print("Columna llena!");
-    }
-    public void muestraMensaje(String mensaje){
+
+    public void muestraMensaje(String mensaje) {
         System.out.println(mensaje);
     }
+
+    public void muestraComando(String comando) {
+        System.out.print(comando + " >>");
+    }
+
 }

@@ -1,27 +1,62 @@
 package servicios;
 
+import modelo.Caretaker;
 import modelo.Tablero;
+
+import java.util.Random;
 
 public class ServicioPartida {
     private final Tablero tablero;
 
-    public ServicioPartida(Tablero tablero) {
+    private final Caretaker caretaker;
+
+    public ServicioPartida(Tablero tablero, Caretaker caretaker) {
         this.tablero = tablero;
+        this.caretaker = caretaker;
     }
 
-    public Tablero getTablero() {
-        return this.tablero;
+    public void hacerJugadaNueva(int columna) {
+        if (!(columna >= 0 && columna < this.tablero.getColumnas())) {
+            throw new IllegalArgumentException("columna " + columna + " no es válida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
+        }
+        if (!this.tablero.jugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
+        this.caretaker.addMemento(this.tablero.createMemento());
     }
 
-    public boolean hacerJugadaNueva(int columna) {
-        return this.tablero.jugadaNueva(columna);
+    public void hacerJugadaNuevaEntrenamiento(int columna) {
+        if (!(columna >= 0 && columna < this.tablero.getColumnas())) {
+            throw new IllegalArgumentException("columna " + columna + " no es válida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
+        }
+        if (!this.tablero.jugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
+        this.caretaker.addMemento(this.tablero.createMemento());
+        if (!this.tablero.comprobarEstado(this.tablero.getLastFicha().getJugador(), this.tablero.getLastFicha().getFila(), this.tablero.getLastFicha().getColumna())) {
+            hacerJugadaNuevaAuto();
+            this.caretaker.addMemento(this.tablero.createMemento());
+        }
     }
 
-    public boolean comprobartableroCompleto() {
-        return (this.tablero.getJugadasHechas() == this.tablero.getJugadasTotales());
+    public void hacerJugadaNuevaAuto() {
+        Random aleatorio = new Random();
+        int columna = aleatorio.nextInt(0, 7);
+        this.tablero.jugadaNueva(columna);
+        this.caretaker.addMemento(this.tablero.createMemento());
     }
 
-    public void reiniciar(){
+    public void modoDemo() {
+        for (int jugada = 0; jugada < this.tablero.getJugadasTotales(); jugada++) {
+            hacerJugadaNuevaAuto();
+            if (this.tablero.comprobarEstado(this.tablero.getLastFicha().getJugador(), this.tablero.getLastFicha().getFila(), this.tablero.getLastFicha().getColumna())) {
+                jugada = this.tablero.getJugadasTotales();
+            }
+        }
+    }
+
+    public void reiniciar() {
         this.tablero.borrar();
     }
+
+    public void undo(){
+        this.tablero.restoreMemento(this.caretaker.subtractMemento());
+    }
+
 }
