@@ -13,7 +13,6 @@ public class Caretaker {
 
     public void addMemento(Memento memento) {
         int index = memento.getMementoJugadasHechas();
-        System.out.println("jugada =" + index);
         if (index != 0) {
             this.mementos.add(memento.getMementoJugadasHechas()-1, memento);
             index = memento.getMementoJugadasHechas();
@@ -25,7 +24,6 @@ public class Caretaker {
 
     public Memento getMemento(int index) {
         if (index < MIN_STATES_FOR_UNDO || index > (this.mementos.size()-1)) {
-            System.out.println(index + " de " + this.mementos.size());
             throw new UnsupportedOperationException("No existe estado anterior para volver");
         }
         return this.mementos.get(index);
