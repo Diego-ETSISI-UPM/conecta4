@@ -9,6 +9,10 @@ public class Tablero implements Memorable {
     private int jugadasHechas;
     private TableroObserver tableroObserver;
 
+    public int getJugadasHechas() {
+        return this.jugadasHechas;
+    }
+
     public void setTableroObserver(TableroObserver tableroObserver) {
         this.tableroObserver = tableroObserver;
     }
@@ -19,10 +23,10 @@ public class Tablero implements Memorable {
         if (fila == FILAS) return false;
         else {
             if (this.jugadasHechas < this.getJugadasTotales()) {
+                this.jugadasHechas++;
                 Ficha ficha = new Ficha(jugador, fila, columna, this.jugadasHechas);
                 this.tablero[fila][columna] = ficha;
                 lastFicha = ficha;
-                this.jugadasHechas++;
             }
             this.tableroObserver.mostrarEstado(this.tablero);
             this.tableroObserver.mostrarMensajeJugada(this.jugadasHechas, jugador, columna, fila);
@@ -188,6 +192,7 @@ public class Tablero implements Memorable {
         this.jugadasHechas = memento.getMementoJugadasHechas();
         this.lastFicha = new Ficha(memento.getMementoLastFicha().getJugador(), memento.getMementoLastFicha().getFila(), memento.getMementoLastFicha().getColumna(), memento.getMementoLastFicha().getJugada());
         this.tableroObserver.mostrarEstado(this.tablero);
+        this.tableroObserver.mostrarMensajeJugada(this.jugadasHechas, this.lastFicha.getJugador(), this.lastFicha.getColumna(), this.lastFicha.getFila());
     }
 
 }

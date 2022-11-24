@@ -14,6 +14,7 @@ public class CLI {
     public final static String ENTRENAMIENTO = "E";
     public final static String DEMO = "D";
     public final static String UNDO = "U";
+    public final static String REDO = "RE";
     public final static String RESET = "R";
     public final static String SALIR = "S";
 
@@ -28,6 +29,7 @@ public class CLI {
         this.vista.muestraMensaje(CLI.ENTRENAMIENTO + " <columna>\t:Jugada en modo entrenamiento");
         this.vista.muestraMensaje(CLI.DEMO + "\t\t\t:Demo del juego");
         this.vista.muestraMensaje(CLI.UNDO + "\t\t\t:Vuelve al estado anterior");
+        this.vista.muestraMensaje(CLI.REDO + "\t\t\t:Vuelve al estado posterior");
         this.vista.muestraMensaje(CLI.RESET + "\t\t\t:Resetea el tablero");
         this.vista.muestraMensaje(CLI.SALIR + "\t\t\t:Salir del juego");
         Scanner scanner = new Scanner(System.in);
@@ -54,7 +56,11 @@ public class CLI {
         this.partida.undo();
     }
 
-    public void reset() {
+    private void redo() {
+        this.partida.redo();
+    }
+
+        public void reset() {
         this.partida.reiniciar();
         Scanner scanner = new Scanner(System.in);
         this.leerComando(scanner);
@@ -91,6 +97,9 @@ public class CLI {
                 break;
             case CLI.UNDO:
                 this.undo();
+                break;
+            case CLI.REDO:
+                this.redo();
                 break;
             case CLI.RESET:
                 this.reset();

@@ -56,7 +56,11 @@ public class ServicioPartida {
     }
 
     public void undo(){
-        this.tablero.restoreMemento(this.caretaker.subtractMemento());
+        this.tablero.restoreMemento(this.caretaker.getMemento(this.tablero.getJugadasHechas()-2));
+    }
+
+    public void redo(){
+        this.tablero.restoreMemento(this.caretaker.getMemento(this.tablero.getJugadasHechas()));
     }
 
 }
