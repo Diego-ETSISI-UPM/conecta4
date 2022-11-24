@@ -164,6 +164,7 @@ public class Tablero implements Memorable {
         }
         this.lastFicha = new Ficha(0, 0, 0, 0);
         this.jugadasHechas = 0;
+        this.tableroObserver.mostrarEstado(this.tablero);
     }
 
     public Ficha getLastFicha() {
@@ -180,7 +181,6 @@ public class Tablero implements Memorable {
 
     @Override
     public Memento createMemento() {
-        //if (this.jugadasHechas == 0) this.lastFicha = new Ficha(0,0,0,0);
         return new Memento(this.tablero, this.lastFicha, this.jugadasHechas);
     }
 

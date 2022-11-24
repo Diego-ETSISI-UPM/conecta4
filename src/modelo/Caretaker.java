@@ -12,11 +12,14 @@ public class Caretaker {
     }
 
     public void addMemento(Memento memento) {
-        this.mementos.add(memento.getMementoJugadasHechas()-1, memento);
         int index = memento.getMementoJugadasHechas();
-        while(memento.getMementoJugadasHechas() < mementos.size()){
+        System.out.println("jugada =" + index);
+        if (index != 0) {
+            this.mementos.add(memento.getMementoJugadasHechas()-1, memento);
+            index = memento.getMementoJugadasHechas();
+        }
+        while((index+1) <= mementos.size()) {
             this.mementos.remove(index);
-            index++;
         }
     }
 

@@ -16,7 +16,6 @@ public class ServicioPartida {
     }
 
     public void hacerJugadaNueva(int columna) {
-        //if (this.tablero.getJugadasHechas() == 0) this.caretaker.addMemento(this.tablero.createMemento());
         if (!(columna >= 0 && columna < this.tablero.getColumnas())) {
             throw new IllegalArgumentException("columna " + columna + " no es válida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
         }
@@ -57,7 +56,10 @@ public class ServicioPartida {
     }
 
     public void undo(){
-        this.tablero.restoreMemento(this.caretaker.getMemento(this.tablero.getJugadasHechas()-2));
+        if (this.tablero.getJugadasHechas() == 1) reiniciar();
+        else {
+            this.tablero.restoreMemento(this.caretaker.getMemento(this.tablero.getJugadasHechas() - 2));
+        }
     }
 
     public void redo(){
