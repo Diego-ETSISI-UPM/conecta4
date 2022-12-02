@@ -17,7 +17,7 @@ public class ServicioPartida {
 
     public void hacerJugadaNueva(int columna) {
         if (!(columna >= 0 && columna < this.tablero.getColumnas())) {
-            throw new IllegalArgumentException("columna " + columna + " no es válida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
+            throw new IllegalArgumentException("columna " + columna + " no es valida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
         }
         if (!this.tablero.jugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
         this.caretaker.addMemento(this.tablero.createMemento());
@@ -25,7 +25,7 @@ public class ServicioPartida {
 
     public void hacerJugadaNuevaEntrenamiento(int columna) {
         if (!(columna >= 0 && columna < this.tablero.getColumnas())) {
-            throw new IllegalArgumentException("columna " + columna + " no es válida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
+            throw new IllegalArgumentException("columna " + columna + " no es vï¿½lida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
         }
         if (!this.tablero.jugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
         this.caretaker.addMemento(this.tablero.createMemento());

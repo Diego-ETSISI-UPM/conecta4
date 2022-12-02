@@ -38,7 +38,7 @@ public class Vista implements TableroObserver {
 
     @Override
     public void mostrarMensajeJugada(int jugada, int jugador, int columna, int fila) {
-        System.out.println("\njugada " + jugada + ": jugó el jugador " + jugador + " en columna " + columna + " fila " + fila);
+        System.out.println("\njugada " + jugada + ": jugo el jugador " + jugador + " en columna " + columna + " fila " + fila);
     }
 
 
