@@ -4,7 +4,7 @@ public class Memento {
 
     private final int FILAS = 6;
     private final int COLUMNAS = 7;
-    private Ficha[][] tablero;
+    private final Ficha[][] tablero;
     private final int jugadasHechas;
     private final Ficha lastFicha;
 

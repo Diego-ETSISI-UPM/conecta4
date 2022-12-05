@@ -4,7 +4,7 @@ public class Tablero implements Memorable {
     private final int IGUALDADES = 3;
     private final int FILAS = 6;
     private final int COLUMNAS = 7;
-    private Ficha[][] tablero;
+    private final Ficha[][] tablero;
     private Ficha lastFicha;
     private int jugadasHechas;
     private TableroObserver tableroObserver;
