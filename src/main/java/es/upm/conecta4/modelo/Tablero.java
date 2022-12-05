@@ -4,17 +4,22 @@ public class Tablero implements Memorable {
     private final int IGUALDADES = 3;
     private final int FILAS = 6;
     private final int COLUMNAS = 7;
-    private final Ficha[][] tablero = new Ficha[FILAS][COLUMNAS];
+    private Ficha[][] tablero;
     private Ficha lastFicha;
     private int jugadasHechas;
     private TableroObserver tableroObserver;
 
-    public int getJugadasHechas() {
-        return this.jugadasHechas;
+    public Tablero(){
+        this.tablero = new Ficha[FILAS][COLUMNAS];
+        this.jugadasHechas = 0;
     }
 
     public void setTableroObserver(TableroObserver tableroObserver) {
         this.tableroObserver = tableroObserver;
+    }
+
+    public int getJugadasHechas() {
+        return this.jugadasHechas;
     }
 
     public boolean jugadaNueva(int columna) {
