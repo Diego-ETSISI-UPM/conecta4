@@ -35,7 +35,7 @@ public class Tablero implements Memorable {
             }
             this.tableroObserver.mostrarEstado(this.tablero);
             this.tableroObserver.mostrarMensajeJugada(this.jugadasHechas, jugador, columna, fila);
-            if (comprobarEstado(jugador, fila, columna)) {
+            if (comprobarHayGanador(jugador, fila, columna)) {
                 this.tableroObserver.mostrarMensajeGanador(jugador);
                 this.borrar();
             }
@@ -58,7 +58,7 @@ public class Tablero implements Memorable {
         else return 2;
     }
 
-    public boolean comprobarEstado(int jugador, int fila, int columna) {
+    public boolean comprobarHayGanador(int jugador, int fila, int columna) {
         boolean cuatro;
         int[] horizontal = new int[COLUMNAS];
         for (int pos = 0; pos < COLUMNAS; pos++) {
