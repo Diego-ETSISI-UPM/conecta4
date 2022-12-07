@@ -38,13 +38,13 @@ public class CLI {
 
     public void jugarBasic(Scanner scanner) {
         int columna = scanner.nextInt();
-        this.partida.hacerJugadaNueva(columna);
+        this.partida.hacerJugadaNueva(columna-1);
         this.leerComando(scanner);
     }
 
     public void jugarTraining(Scanner scanner) {
         int columna = scanner.nextInt();
-        this.partida.hacerJugadaNuevaEntrenamiento(columna);
+        this.partida.hacerJugadaNuevaEntrenamiento(columna-1);
         this.leerComando(scanner);
     }
 
@@ -60,10 +60,12 @@ public class CLI {
         this.partida.redo();
     }
 
-        public void reset() {
+    public void reset() {
         this.partida.reiniciar();
+        /*
         Scanner scanner = new Scanner(System.in);
         this.leerComando(scanner);
+        */
     }
 
     private void parar() {
@@ -71,6 +73,7 @@ public class CLI {
     }
 
     public void procesarComando() {
+        this.help();
         Scanner entrada = new Scanner(System.in).useDelimiter(CLI.DELIMITER_ANY_WHITE_SPACE);
         String comando;
         do {

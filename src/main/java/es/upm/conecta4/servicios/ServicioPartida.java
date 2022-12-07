@@ -7,7 +7,6 @@ import java.util.Random;
 
 public class ServicioPartida {
     private final Tablero tablero;
-
     private final Caretaker caretaker;
 
     public ServicioPartida(Tablero tablero, Caretaker caretaker) {
@@ -16,8 +15,8 @@ public class ServicioPartida {
     }
 
     public void hacerJugadaNueva(int columna) {
-        if (!(columna >= 0 && columna < this.tablero.getColumnas())) {
-            throw new IllegalArgumentException("columna " + columna + " no es valida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
+        if (!(columna >= 0 && columna < this.tablero.getColumnasTotales())) {
+            throw new IllegalArgumentException("columna " + (columna + 1) + " no puede ser, debe estar entre 1 y " + this.tablero.getColumnasTotales());
         }
         if (!this.tablero.jugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
         this.caretaker.addMemento(this.tablero.createMemento());
@@ -58,14 +57,14 @@ public class ServicioPartida {
         this.tablero.borrar();
     }
 
-    public void undo(){
+    public void undo() {
         if (this.tablero.getJugadasHechas() == 1) reiniciar();
         else {
             this.tablero.restoreMemento(this.caretaker.getMemento(this.tablero.getJugadasHechas() - 2));
         }
     }
 
-    public void redo(){
+    public void redo() {
         this.tablero.restoreMemento(this.caretaker.getMemento(this.tablero.getJugadasHechas()));
     }
 

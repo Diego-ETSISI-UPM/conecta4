@@ -1,17 +1,19 @@
 package es.upm.conecta4.modelo;
 
 public class Tablero implements Memorable {
-    private final int IGUALDADES = 3;
-    private final int FILAS = 6;
-    private final int COLUMNAS = 7;
+    //private final int IGUALDADES = 3;
+    private final int FILAS_TOTALES = 6;
+    private final int COLUMNAS_TOTALES = 7;
     private final Ficha[][] tablero;
     private Ficha lastFicha;
     private int jugadasHechas;
+    private final ComprobadorDeVictoria comprobadorDeVictoria;
     private TableroObserver tableroObserver;
 
     public Tablero(){
-        this.tablero = new Ficha[FILAS][COLUMNAS];
+        this.tablero = new Ficha[FILAS_TOTALES][COLUMNAS_TOTALES];
         this.jugadasHechas = 0;
+        this.comprobadorDeVictoria = new ComprobadorDeVictoria();
     }
 
     public void setTableroObserver(TableroObserver tableroObserver) {
@@ -25,7 +27,7 @@ public class Tablero implements Memorable {
     public boolean jugadaNueva(int columna) {
         int fila = this.encontrarFila(columna);
         int jugador = this.jugadorActual();
-        if (fila == FILAS) return false;
+        if (fila == FILAS_TOTALES) return false;
         else {
             if (this.jugadasHechas < this.getJugadasTotales()) {
                 this.jugadasHechas++;
@@ -49,7 +51,7 @@ public class Tablero implements Memorable {
 
     private int encontrarFila(int columna) {
         int fila = 0;
-        while (fila < FILAS && this.getFicha(fila, columna) != null) fila++;
+        while (fila < FILAS_TOTALES && this.getFicha(fila, columna) != null) fila++;
         return fila;
     }
 
@@ -58,17 +60,21 @@ public class Tablero implements Memorable {
         else return 2;
     }
 
+    public boolean comprobarHayGanador(int jugador, int fila, int columna){
+        return this.comprobadorDeVictoria.comprobarHayGanador(this.tablero, jugador, fila, columna);
+    }
+    /*
     public boolean comprobarHayGanador(int jugador, int fila, int columna) {
         boolean cuatro;
-        int[] horizontal = new int[COLUMNAS];
-        for (int pos = 0; pos < COLUMNAS; pos++) {
+        int[] horizontal = new int[COLUMNAS_TOTALES];
+        for (int pos = 0; pos < COLUMNAS_TOTALES; pos++) {
             if (this.getFicha(fila, pos) != null) horizontal[pos] = this.getJugadorEn(fila, pos);
             else horizontal[pos] = 0;
         }
         cuatro = comprobarGanadorEnLinea(horizontal, jugador);
         if (!cuatro) {
-            int[] vertical = new int[FILAS];
-            for (int pos = 0; pos < FILAS; pos++) {
+            int[] vertical = new int[FILAS_TOTALES];
+            for (int pos = 0; pos < FILAS_TOTALES; pos++) {
                 if (this.getFicha(pos, columna) != null)
                     vertical[pos] = this.getJugadorEn(pos, columna);
                 else vertical[pos] = 0;
@@ -111,7 +117,7 @@ public class Tablero implements Memorable {
         }
         filaA = fila + 1;
         columnaA = columna + 1;
-        while (filaA < FILAS && columnaA < COLUMNAS && this.getFicha(filaA, columnaA) != null) {
+        while (filaA < FILAS_TOTALES && columnaA < COLUMNAS_TOTALES && this.getFicha(filaA, columnaA) != null) {
             if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
                 filaA++;
                 columnaA++;
@@ -119,7 +125,7 @@ public class Tablero implements Memorable {
                 if (contador == IGUALDADES) {
                     return true;
                 }
-            } else filaA = FILAS + 1;
+            } else filaA = FILAS_TOTALES + 1;
         }
         return false;
     }
@@ -128,7 +134,7 @@ public class Tablero implements Memorable {
         int contador = 0;
         int filaA = fila - 1;
         int columnaA = columna + 1;
-        while (filaA >= 0 && columnaA < COLUMNAS && this.getFicha(filaA, columnaA) != null) {
+        while (filaA >= 0 && columnaA < COLUMNAS_TOTALES && this.getFicha(filaA, columnaA) != null) {
             if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
                 filaA--;
                 columnaA++;
@@ -140,7 +146,7 @@ public class Tablero implements Memorable {
         }
         filaA = fila + 1;
         columnaA = columna - 1;
-        while (filaA < FILAS && columnaA >= 0 && this.getFicha(filaA, columnaA) != null) {
+        while (filaA < FILAS_TOTALES && columnaA >= 0 && this.getFicha(filaA, columnaA) != null) {
             if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
                 filaA++;
                 columnaA--;
@@ -148,22 +154,22 @@ public class Tablero implements Memorable {
                 if (contador == IGUALDADES) {
                     return true;
                 }
-            } else filaA = FILAS + 1;
+            } else filaA = FILAS_TOTALES + 1;
         }
         return false;
-    }
-
-    private Ficha getFicha(int fila, int columna) {
-        return this.tablero[fila][columna];
     }
 
     private int getJugadorEn(int fila, int columna) {
         return this.tablero[fila][columna].getJugador();
     }
+    */
+    private Ficha getFicha(int fila, int columna) {
+        return this.tablero[fila][columna];
+    }
 
     public void borrar() {
-        for (int fila = 0; fila < FILAS; fila++) {
-            for (int columna = 0; columna < COLUMNAS; columna++) {
+        for (int fila = 0; fila < FILAS_TOTALES; fila++) {
+            for (int columna = 0; columna < COLUMNAS_TOTALES; columna++) {
                 tablero[fila][columna] = null;
             }
         }
@@ -177,11 +183,11 @@ public class Tablero implements Memorable {
     }
 
     public int getJugadasTotales() {
-        return this.FILAS * this.COLUMNAS;
+        return this.FILAS_TOTALES * this.COLUMNAS_TOTALES;
     }
 
-    public int getColumnas() {
-        return this.COLUMNAS;
+    public int getColumnasTotales() {
+        return this.COLUMNAS_TOTALES;
     }
 
     @Override
@@ -191,8 +197,8 @@ public class Tablero implements Memorable {
 
     @Override
     public void restoreMemento(Memento memento) {
-        for (int fila = 0; fila < FILAS; fila++) {
-            for (int columna = 0; columna < COLUMNAS; columna++)
+        for (int fila = 0; fila < FILAS_TOTALES; fila++) {
+            for (int columna = 0; columna < COLUMNAS_TOTALES; columna++)
                 this.tablero[fila][columna] = memento.getMementoTablero()[fila][columna];
         }
         this.jugadasHechas = memento.getMementoJugadasHechas();
