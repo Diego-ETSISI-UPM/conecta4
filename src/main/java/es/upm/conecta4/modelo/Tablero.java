@@ -1,7 +1,6 @@
 package es.upm.conecta4.modelo;
 
 public class Tablero implements Memorable {
-    //private final int IGUALDADES = 3;
     private final int FILAS_TOTALES = 6;
     private final int COLUMNAS_TOTALES = 7;
     private final Ficha[][] tablero;
@@ -61,108 +60,9 @@ public class Tablero implements Memorable {
     }
 
     public boolean comprobarHayGanador(int jugador, int fila, int columna){
-        return this.comprobadorDeVictoria.comprobarHayGanador(this.tablero, jugador, fila, columna);
-    }
-    /*
-    public boolean comprobarHayGanador(int jugador, int fila, int columna) {
-        boolean cuatro;
-        int[] horizontal = new int[COLUMNAS_TOTALES];
-        for (int pos = 0; pos < COLUMNAS_TOTALES; pos++) {
-            if (this.getFicha(fila, pos) != null) horizontal[pos] = this.getJugadorEn(fila, pos);
-            else horizontal[pos] = 0;
-        }
-        cuatro = comprobarGanadorEnLinea(horizontal, jugador);
-        if (!cuatro) {
-            int[] vertical = new int[FILAS_TOTALES];
-            for (int pos = 0; pos < FILAS_TOTALES; pos++) {
-                if (this.getFicha(pos, columna) != null)
-                    vertical[pos] = this.getJugadorEn(pos, columna);
-                else vertical[pos] = 0;
-            }
-            cuatro = comprobarGanadorEnLinea(vertical, jugador);
-        }
-        if (!cuatro) cuatro = comprobarGanadorDiagonalAscendente(jugador, fila, columna);
-        if (!cuatro) cuatro = comprobarGanadroDiagonalDescendente(jugador, fila, columna);
-        return cuatro;
+        return this.comprobadorDeVictoria.comprobarHayGanador(this.tablero, jugador, fila, columna, FILAS_TOTALES, COLUMNAS_TOTALES);
     }
 
-    private boolean comprobarGanadorEnLinea(int[] array, int jugador) {
-        int contador = 0;
-        int iguales = 0;
-        int pos = 0;
-        while (pos < array.length - 1) {
-            if (array[pos] == array[pos + 1] && array[pos] == jugador) {
-                contador++;
-                if (contador > iguales) iguales++;
-            } else contador = 0;
-            if (iguales >= IGUALDADES) return true;
-            pos++;
-        }
-        return false;
-    }
-
-    private boolean comprobarGanadorDiagonalAscendente(int jugador, int fila, int columna) {
-        int contador = 0;
-        int filaA = fila - 1;
-        int columnaA = columna - 1;
-        while (filaA >= 0 && columnaA >= 0 && this.getFicha(filaA, columnaA) != null) {
-            if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
-                filaA--;
-                columnaA--;
-                contador++;
-                if (contador == IGUALDADES) {
-                    return true;
-                }
-            } else filaA = -1;
-        }
-        filaA = fila + 1;
-        columnaA = columna + 1;
-        while (filaA < FILAS_TOTALES && columnaA < COLUMNAS_TOTALES && this.getFicha(filaA, columnaA) != null) {
-            if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
-                filaA++;
-                columnaA++;
-                contador++;
-                if (contador == IGUALDADES) {
-                    return true;
-                }
-            } else filaA = FILAS_TOTALES + 1;
-        }
-        return false;
-    }
-
-    private boolean comprobarGanadroDiagonalDescendente(int jugador, int fila, int columna) {
-        int contador = 0;
-        int filaA = fila - 1;
-        int columnaA = columna + 1;
-        while (filaA >= 0 && columnaA < COLUMNAS_TOTALES && this.getFicha(filaA, columnaA) != null) {
-            if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
-                filaA--;
-                columnaA++;
-                contador++;
-                if (contador == IGUALDADES) {
-                    return true;
-                }
-            } else filaA = -1;
-        }
-        filaA = fila + 1;
-        columnaA = columna - 1;
-        while (filaA < FILAS_TOTALES && columnaA >= 0 && this.getFicha(filaA, columnaA) != null) {
-            if (this.getFicha(filaA, columnaA).getJugador() == jugador) {
-                filaA++;
-                columnaA--;
-                contador++;
-                if (contador == IGUALDADES) {
-                    return true;
-                }
-            } else filaA = FILAS_TOTALES + 1;
-        }
-        return false;
-    }
-
-    private int getJugadorEn(int fila, int columna) {
-        return this.tablero[fila][columna].getJugador();
-    }
-    */
     private Ficha getFicha(int fila, int columna) {
         return this.tablero[fila][columna];
     }

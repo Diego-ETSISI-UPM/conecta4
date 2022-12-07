@@ -24,13 +24,6 @@ public class ServicioPartida {
 
     public void hacerJugadaNuevaEntrenamiento(int columna) {
         this.hacerJugadaNueva(columna);
-        /*
-        if (!(columna >= 0 && columna < this.tablero.getColumnas())) {
-            throw new IllegalArgumentException("columna " + columna + " no es v�lida, debe ser entre 0 y " + (this.tablero.getColumnas() - 1));
-        }
-        if (!this.tablero.jugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
-        this.caretaker.addMemento(this.tablero.createMemento());
-        */
         if (!this.tablero.comprobarHayGanador(this.tablero.getLastFicha().getJugador(), this.tablero.getLastFicha().getFila(), this.tablero.getLastFicha().getColumna())) {
             hacerJugadaNuevaAuto();
             this.caretaker.addMemento(this.tablero.createMemento());

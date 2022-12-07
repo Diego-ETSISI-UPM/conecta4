@@ -62,10 +62,6 @@ public class CLI {
 
     public void reset() {
         this.partida.reiniciar();
-        /*
-        Scanner scanner = new Scanner(System.in);
-        this.leerComando(scanner);
-        */
     }
 
     private void parar() {
