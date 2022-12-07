@@ -4,25 +4,27 @@ public class ComprobadorDeVictoria {
     private final int IGUALDADES = 3;
 
     public boolean comprobarHayGanador(Ficha[][] tablero, int jugador, int fila, int columna, int filasTotales, int columnasTotales) {
-        boolean cuatroIguales;
+        boolean hayGanador;
         int[] horizontal = new int[columnasTotales];
         for (int pos = 0; pos < columnasTotales; pos++) {
             if (tablero[fila][pos] != null) horizontal[pos] = tablero[fila][pos].getJugador();
             else horizontal[pos] = 0;
         }
-        cuatroIguales = comprobarGanadorEnLinea(horizontal, jugador);
-        if (!cuatroIguales) {
+        hayGanador = comprobarGanadorEnLinea(horizontal, jugador);
+        if (!hayGanador) {
             int[] vertical = new int[filasTotales];
             for (int pos = 0; pos < filasTotales; pos++) {
                 if (tablero[pos][columna] != null)
                     vertical[pos] = tablero[pos][columna].getJugador();
                 else vertical[pos] = 0;
             }
-            cuatroIguales = comprobarGanadorEnLinea(vertical, jugador);
+            hayGanador = comprobarGanadorEnLinea(vertical, jugador);
         }
-        if (!cuatroIguales) cuatroIguales = comprobarGanadorDiagonalAscendente(tablero, jugador, fila, columna, filasTotales, columnasTotales);
-        if (!cuatroIguales) cuatroIguales = comprobarGanadroDiagonalDescendente(tablero, jugador, fila, columna, filasTotales, columnasTotales);
-        return cuatroIguales;
+        if (!hayGanador)
+            hayGanador = comprobarGanadorDiagonalAscendente(tablero, jugador, fila, columna, filasTotales, columnasTotales);
+        if (!hayGanador)
+            hayGanador = comprobarGanadroDiagonalDescendente(tablero, jugador, fila, columna, filasTotales, columnasTotales);
+        return hayGanador;
     }
 
     private boolean comprobarGanadorEnLinea(int[] array, int jugador) {
