@@ -26,7 +26,7 @@ public class ComprobadorDeVictoria {
         }
         while (columnaA < columnasTotales && filaA >= 0) {
             if (tablero[filaA][columnaA] != null) diagonalDescendente.add(tablero[filaA][columnaA]);
-            else diagonalDescendente.add(new Ficha(0,0,0,0));
+            else diagonalDescendente.add(new Ficha(0, 0, 0, 0));
             filaA--;
             columnaA++;
         }
@@ -46,7 +46,7 @@ public class ComprobadorDeVictoria {
         }
         while (columnaA < columnasTotales && filaA < filasTotales) {
             if (tablero[filaA][columnaA] != null) diagonalAscendente.add(tablero[filaA][columnaA]);
-            else diagonalAscendente.add(new Ficha(0,0,0,0));
+            else diagonalAscendente.add(new Ficha(0, 0, 0, 0));
             filaA++;
             columnaA++;
         }
@@ -57,7 +57,7 @@ public class ComprobadorDeVictoria {
         ArrayList<Ficha> horizontal = new ArrayList<>();
         for (int pos = 0; pos < columnasTotales; pos++) {
             if (tablero[fila][pos] != null) horizontal.add(tablero[fila][pos]);
-            else horizontal.add(new Ficha(0,0,0,0));
+            else horizontal.add(new Ficha(0, 0, 0, 0));
         }
         return horizontal;
     }
@@ -66,7 +66,7 @@ public class ComprobadorDeVictoria {
         ArrayList<Ficha> vertical = new ArrayList<>();
         for (int pos = 0; pos < filasTotales; pos++) {
             if (tablero[pos][columna] != null) vertical.add(tablero[pos][columna]);
-            else vertical.add(new Ficha(0,0,0,0));
+            else vertical.add(new Ficha(0, 0, 0, 0));
         }
         return vertical;
     }

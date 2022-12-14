@@ -11,7 +11,7 @@ public class Memento {
     public Memento(Ficha[][] tablero, Ficha lastFicha, int jugadasHechas) {
         this.tablero = new Ficha[FILAS][COLUMNAS];
         for (int fila = 0; fila < FILAS; fila++) {
-            for (int columna = 0; columna < COLUMNAS; columna++) this.tablero[fila][columna] = tablero[fila][columna];
+            System.arraycopy(tablero[fila], 0, this.tablero[fila], 0, COLUMNAS);
         }
         this.lastFicha = new Ficha(lastFicha.getJugador(), lastFicha.getFila(), lastFicha.getColumna(), lastFicha.getJugada());
         this.jugadasHechas = jugadasHechas;

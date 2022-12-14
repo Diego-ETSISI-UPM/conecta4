@@ -3,8 +3,8 @@ package es.upm.conecta4;
 import es.upm.conecta4.consola.CLI;
 import es.upm.conecta4.consola.ManejadorError;
 import es.upm.conecta4.consola.Vista;
-import es.upm.conecta4.modelo.Tablero;
 import es.upm.conecta4.modelo.Caretaker;
+import es.upm.conecta4.modelo.Tablero;
 import es.upm.conecta4.servicios.ServicioPartida;
 
 public class DependencyInjector {

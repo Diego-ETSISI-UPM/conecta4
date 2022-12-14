@@ -5,8 +5,6 @@ import es.upm.conecta4.servicios.ServicioPartida;
 import java.util.Scanner;
 
 public class CLI {
-    private final ServicioPartida partida;
-    private final Vista vista;
     public static final String DELIMITER_ANY_WHITE_SPACE = "\\s";
     public final static String COMANDO = "COMANDO";
     public final static String AYUDA = "?";
@@ -17,6 +15,8 @@ public class CLI {
     public final static String REDO = "RE";
     public final static String RESET = "R";
     public final static String SALIR = "S";
+    private final ServicioPartida partida;
+    private final Vista vista;
 
     public CLI(ServicioPartida partida, Vista vista) {
         this.partida = partida;
@@ -38,13 +38,13 @@ public class CLI {
 
     public void jugarBasic(Scanner scanner) {
         int columna = scanner.nextInt();
-        this.partida.hacerJugadaNueva(columna-1);
+        this.partida.hacerJugadaNueva(columna - 1);
         this.leerComando(scanner);
     }
 
     public void jugarTraining(Scanner scanner) {
         int columna = scanner.nextInt();
-        this.partida.hacerJugadaNuevaEntrenamiento(columna-1);
+        this.partida.hacerJugadaNuevaEntrenamiento(columna - 1);
         this.leerComando(scanner);
     }
 

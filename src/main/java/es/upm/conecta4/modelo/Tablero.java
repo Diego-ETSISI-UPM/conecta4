@@ -4,12 +4,12 @@ public class Tablero implements Memorable {
     private final int FILAS_TOTALES = 6;
     private final int COLUMNAS_TOTALES = 7;
     private final Ficha[][] tablero;
+    private final ComprobadorDeVictoria comprobadorDeVictoria;
     private Ficha lastFicha;
     private int jugadasHechas;
-    private final ComprobadorDeVictoria comprobadorDeVictoria;
     private TableroObserver tableroObserver;
 
-    public Tablero(){
+    public Tablero() {
         this.tablero = new Ficha[FILAS_TOTALES][COLUMNAS_TOTALES];
         this.jugadasHechas = 0;
         this.comprobadorDeVictoria = new ComprobadorDeVictoria();
@@ -59,7 +59,7 @@ public class Tablero implements Memorable {
         else return 2;
     }
 
-    public boolean comprobarHayGanador(int jugador, int fila, int columna){
+    public boolean comprobarHayGanador(int jugador, int fila, int columna) {
         return this.comprobadorDeVictoria.comprobarHayGanador(this.tablero, jugador, fila, columna, FILAS_TOTALES, COLUMNAS_TOTALES);
     }
 
@@ -68,7 +68,9 @@ public class Tablero implements Memorable {
     }
 
     public void borrar() {
+        //TODO Arrays.fill(tablero,null);
         for (int fila = 0; fila < FILAS_TOTALES; fila++) {
+            //TODO Arrays.fill(tablero[fila],null);
             for (int columna = 0; columna < COLUMNAS_TOTALES; columna++) {
                 tablero[fila][columna] = null;
             }

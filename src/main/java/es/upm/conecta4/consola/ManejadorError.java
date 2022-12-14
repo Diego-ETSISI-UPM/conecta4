@@ -9,10 +9,10 @@ public class ManejadorError {
         this.vista = vista;
     }
 
-    public void manejadorErrores(){
+    public void manejadorErrores() {
         try {
             this.cli.procesarComando();
-        }catch (Exception e){
+        } catch (Exception e) {
             this.vista.muestraMensaje("ERROR (" + e.getClass().getSimpleName() + ")" + e.getMessage());
             this.manejadorErrores();
         }

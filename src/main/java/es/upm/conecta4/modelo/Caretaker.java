@@ -14,16 +14,16 @@ public class Caretaker {
     public void addMemento(Memento memento) {
         int index = memento.getMementoJugadasHechas();
         if (index != 0) {
-            this.mementos.add(memento.getMementoJugadasHechas()-1, memento);
+            this.mementos.add(memento.getMementoJugadasHechas() - 1, memento);
             index = memento.getMementoJugadasHechas();
         }
-        while((index+1) <= mementos.size()) {
+        while ((index + 1) <= mementos.size()) {
             this.mementos.remove(index);
         }
     }
 
     public Memento getMemento(int index) {
-        if (index < MIN_STATES_FOR_UNDO || index > (this.mementos.size()-1)) {
+        if (index < MIN_STATES_FOR_UNDO || index > (this.mementos.size() - 1)) {
             throw new UnsupportedOperationException("No existe estado anterior para volver");
         }
         return this.mementos.get(index);

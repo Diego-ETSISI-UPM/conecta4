@@ -14,7 +14,7 @@ public class Vista implements TableroObserver {
         System.out.println("\n\tcolumnas:\t1\t2\t3\t4\t5\t6\t7");
         System.out.println("\t--\t--\t--\t--\t--\t--\t--\t--\t--\t--");
         for (int fila = 5; fila > -1; fila--) {
-            System.out.print("\tfila: " + (fila+1) + " ");
+            System.out.print("\tfila: " + (fila + 1) + " ");
             for (int columna = 0; columna < 7; columna++) {
                 Ficha ficha = tablero[fila][columna];
                 if (ficha != null)
@@ -38,7 +38,7 @@ public class Vista implements TableroObserver {
 
     @Override
     public void mostrarMensajeJugada(int jugada, int jugador, int columna, int fila) {
-        System.out.println("\njugada " + jugada + ": jugada del jugador " + jugador + " en columna " + (columna+1) + " fila " + (fila+1));
+        System.out.println("\njugada " + jugada + ": jugada del jugador " + jugador + " en columna " + (columna + 1) + " fila " + (fila + 1));
     }
 
     public void muestraMensaje(String mensaje) {
