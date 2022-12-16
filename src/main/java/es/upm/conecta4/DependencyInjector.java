@@ -15,6 +15,6 @@ public class DependencyInjector {
         ServicioPartida partida = new ServicioPartida(tablero, caretaker);
         CLI juego = new CLI(partida, vista);
         ManejadorError manejadorError = new ManejadorError(juego, vista);
-        manejadorError.manejadorErrores();
+        manejadorError.manejarErrores();
     }
 }
