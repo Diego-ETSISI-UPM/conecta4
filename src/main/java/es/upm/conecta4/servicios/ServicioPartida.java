@@ -18,7 +18,7 @@ public class ServicioPartida {
         if (!(columna >= 0 && columna < this.tablero.getColumnasTotales())) {
             throw new IllegalArgumentException("columna " + (columna + 1) + " no puede ser, debe estar entre 1 y " + this.tablero.getColumnasTotales());
         }
-        if (!this.tablero.jugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
+        if (!this.tablero.almacenarJugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
         this.caretaker.addMemento(this.tablero.createMemento());
     }
 
@@ -33,11 +33,11 @@ public class ServicioPartida {
     public void hacerJugadaNuevaAuto() {
         Random aleatorio = new Random();
         int columna = aleatorio.nextInt(0, 7);
-        this.tablero.jugadaNueva(columna);
+        this.tablero.almacenarJugadaNueva(columna);
         this.caretaker.addMemento(this.tablero.createMemento());
     }
 
-    public void modoDemo() {
+    public void jugarModoDemo() {
         for (int jugada = 0; jugada < this.tablero.getJugadasTotales(); jugada++) {
             hacerJugadaNuevaAuto();
             if (this.tablero.comprobarHayGanador(this.tablero.getLastFicha().getJugador(), this.tablero.getLastFicha().getFila(), this.tablero.getLastFicha().getColumna())) {

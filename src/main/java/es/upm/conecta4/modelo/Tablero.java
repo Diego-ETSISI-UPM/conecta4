@@ -23,7 +23,7 @@ public class Tablero implements Memorable {
         return this.jugadasHechas;
     }
 
-    public boolean jugadaNueva(int columna) {
+    public boolean almacenarJugadaNueva(int columna) {
         int fila = this.encontrarFila(columna);
         int jugador = this.jugadorActual();
         if (fila == FILAS_TOTALES) return false;

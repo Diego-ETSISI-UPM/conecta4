@@ -13,7 +13,7 @@ public class ManejadorError {
         try {
             this.cli.procesarComando();
         } catch (Exception e) {
-            this.vista.muestraMensaje("ERROR (" + e.getClass().getSimpleName() + ")" + e.getMessage());
+            this.vista.mostrarMensaje("ERROR (" + e.getClass().getSimpleName() + ")" + e.getMessage());
             this.manejadorErrores();
         }
     }

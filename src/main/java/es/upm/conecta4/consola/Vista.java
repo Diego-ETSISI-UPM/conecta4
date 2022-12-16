@@ -41,7 +41,7 @@ public class Vista implements TableroObserver {
         System.out.println("\njugada " + jugada + ": jugada del jugador " + jugador + " en columna " + (columna + 1) + " fila " + (fila + 1));
     }
 
-    public void muestraMensaje(String mensaje) {
+    public void mostrarMensaje(String mensaje) {
         System.out.println(mensaje);
     }
 

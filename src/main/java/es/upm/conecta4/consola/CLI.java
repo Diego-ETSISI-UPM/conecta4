@@ -24,14 +24,14 @@ public class CLI {
     }
 
     private void help() {
-        this.vista.muestraMensaje(CLI.AYUDA + "\t\t\t:Muestra la ayuda");
-        this.vista.muestraMensaje(CLI.BASICO + " <columna>\t:Jugada en modo 1vs1");
-        this.vista.muestraMensaje(CLI.ENTRENAMIENTO + " <columna>\t:Jugada en modo entrenamiento");
-        this.vista.muestraMensaje(CLI.DEMO + "\t\t\t:Demo del juego");
-        this.vista.muestraMensaje(CLI.UNDO + "\t\t\t:Vuelve al estado anterior");
-        this.vista.muestraMensaje(CLI.REDO + "\t\t\t:Vuelve al estado posterior");
-        this.vista.muestraMensaje(CLI.RESET + "\t\t\t:Resetea el tablero");
-        this.vista.muestraMensaje(CLI.SALIR + "\t\t\t:Salir del juego");
+        this.vista.mostrarMensaje(CLI.AYUDA + "\t\t\t:Muestra la ayuda");
+        this.vista.mostrarMensaje(CLI.BASICO + " <columna>\t:Jugada en modo 1vs1");
+        this.vista.mostrarMensaje(CLI.ENTRENAMIENTO + " <columna>\t:Jugada en modo entrenamiento");
+        this.vista.mostrarMensaje(CLI.DEMO + "\t\t\t:Demo del juego");
+        this.vista.mostrarMensaje(CLI.UNDO + "\t\t\t:Vuelve al estado anterior");
+        this.vista.mostrarMensaje(CLI.REDO + "\t\t\t:Vuelve al estado posterior");
+        this.vista.mostrarMensaje(CLI.RESET + "\t\t\t:Resetea el tablero");
+        this.vista.mostrarMensaje(CLI.SALIR + "\t\t\t:Salir del juego");
         Scanner scanner = new Scanner(System.in);
         this.leerComando(scanner);
     }
@@ -49,7 +49,7 @@ public class CLI {
     }
 
     private void jugarDemo() {
-        this.partida.modoDemo();
+        this.partida.jugarModoDemo();
     }
 
     private void undo() {
@@ -65,7 +65,7 @@ public class CLI {
     }
 
     private void parar() {
-        this.vista.muestraMensaje("Hasta pronto");
+        this.vista.mostrarMensaje("Hasta pronto");
     }
 
     public void procesarComando() {
