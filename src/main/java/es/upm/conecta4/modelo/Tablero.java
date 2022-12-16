@@ -25,7 +25,7 @@ public class Tablero implements Memorable {
 
     public boolean almacenarJugadaNueva(int columna) {
         int fila = this.encontrarFila(columna);
-        int jugador = this.jugadorActual();
+        int jugador = this.getJugadorActual();
         if (fila == FILAS_TOTALES) return false;
         else {
             if (this.jugadasHechas < this.getJugadasTotales()) {
@@ -54,7 +54,7 @@ public class Tablero implements Memorable {
         return fila;
     }
 
-    private int jugadorActual() {
+    private int getJugadorActual() {
         if (this.jugadasHechas % 2 == 0) return 1;
         else return 2;
     }
