@@ -104,6 +104,7 @@ public class CLI {
                 this.reset();
                 break;
             case CLI.SALIR:
+                this.parar();
                 break;
             default:
                 throw new UnsupportedOperationException("El comando " + comando + " no existe.");
