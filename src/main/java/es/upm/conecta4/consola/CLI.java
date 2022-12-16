@@ -66,6 +66,7 @@ public class CLI {
 
     private void parar() {
         this.vista.mostrarMensaje("Hasta pronto");
+        System.exit(0);
     }
 
     public void procesarComando() {
