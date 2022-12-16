@@ -5,16 +5,16 @@ import es.upm.conecta4.servicios.ServicioPartida;
 import java.util.Scanner;
 
 public class CLI {
-    public static final String DELIMITER_ANY_WHITE_SPACE = "\\s";
-    public final static String COMANDO = "COMANDO";
-    public final static String AYUDA = "?";
-    public final static String BASICO = "B";
-    public final static String ENTRENAMIENTO = "E";
-    public final static String DEMO = "D";
-    public final static String UNDO = "U";
-    public final static String REDO = "RE";
-    public final static String RESET = "R";
-    public final static String SALIR = "S";
+    private static final String DELIMITER_ANY_WHITE_SPACE = "\\s";
+    private final static String COMANDO = "COMANDO";
+    private final static String AYUDA = "?";
+    private final static String BASICO = "B";
+    private final static String ENTRENAMIENTO = "E";
+    private final static String DEMO = "D";
+    private final static String UNDO = "U";
+    private final static String REDO = "RE";
+    private final static String RESET = "R";
+    private final static String SALIR = "S";
     private final ServicioPartida partida;
     private final Vista vista;
 
@@ -23,7 +23,7 @@ public class CLI {
         this.vista = vista;
     }
 
-    public void help() {
+    private void help() {
         this.vista.muestraMensaje(CLI.AYUDA + "\t\t\t:Muestra la ayuda");
         this.vista.muestraMensaje(CLI.BASICO + " <columna>\t:Jugada en modo 1vs1");
         this.vista.muestraMensaje(CLI.ENTRENAMIENTO + " <columna>\t:Jugada en modo entrenamiento");
@@ -36,19 +36,19 @@ public class CLI {
         this.leerComando(scanner);
     }
 
-    public void jugarBasic(Scanner scanner) {
+    private void jugarBasic(Scanner scanner) {
         int columna = scanner.nextInt();
         this.partida.hacerJugadaNueva(columna - 1);
         this.leerComando(scanner);
     }
 
-    public void jugarTraining(Scanner scanner) {
+    private void jugarTraining(Scanner scanner) {
         int columna = scanner.nextInt();
         this.partida.hacerJugadaNuevaEntrenamiento(columna - 1);
         this.leerComando(scanner);
     }
 
-    public void jugarDemo() {
+    private void jugarDemo() {
         this.partida.modoDemo();
     }
 
@@ -60,7 +60,7 @@ public class CLI {
         this.partida.redo();
     }
 
-    public void reset() {
+    private void reset() {
         this.partida.reiniciar();
     }
 
