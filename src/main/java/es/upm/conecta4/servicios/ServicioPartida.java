@@ -18,7 +18,8 @@ public class ServicioPartida {
         if (!(columna >= 0 && columna < this.tablero.getColumnasTotales())) {
             throw new IllegalArgumentException("columna " + (columna + 1) + " no puede ser, debe estar entre 1 y " + this.tablero.getColumnasTotales());
         }
-        if (!this.tablero.almacenarJugadaNueva(columna)) throw new IllegalArgumentException("columna " + columna + " llena");
+        if (!this.tablero.almacenarJugadaNueva(columna))
+            throw new IllegalArgumentException("columna " + columna + " llena");
         this.caretaker.addMemento(this.tablero.createMemento());
     }
 
