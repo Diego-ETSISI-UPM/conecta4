@@ -79,7 +79,7 @@ public class CLI {
     }
 
     public String leerComando(Scanner scanner) {
-        this.vista.muestraComando(CLI.COMANDO);
+        this.vista.mostrarComando(CLI.COMANDO);
         String comando = scanner.next();
         switch (comando.toUpperCase()) {
             case CLI.AYUDA:

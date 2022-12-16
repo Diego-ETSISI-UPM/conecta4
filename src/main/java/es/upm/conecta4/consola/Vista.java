@@ -45,7 +45,7 @@ public class Vista implements TableroObserver {
         System.out.println(mensaje);
     }
 
-    public void muestraComando(String comando) {
+    public void mostrarComando(String comando) {
         System.out.print(comando + " >>");
     }
 
