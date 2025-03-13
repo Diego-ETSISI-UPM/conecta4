@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ComprobadorDeVictoriaTest {
 
     private final Tablero tablero = new Tablero();
-    private final Vista vista = new Vista(tablero);
+    private final Vista vista = new Vista(); //tablero
     private final ComprobadorDeVictoria comprobadorDeVictoria = new ComprobadorDeVictoria();
 
     @Test

@@ -5,8 +5,8 @@ import es.upm.conecta4.modelo.Tablero;
 import es.upm.conecta4.modelo.TableroObserver;
 
 public class Vista implements TableroObserver {
-    public Vista(Tablero tablero) {
-        tablero.setTableroObserver(this);
+    public Vista() { //Tablero tablero
+        //tablero.setTableroObserver(this);
     }
 
     @Override

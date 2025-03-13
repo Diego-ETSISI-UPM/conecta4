@@ -3,16 +3,16 @@ package es.upm.conecta4.modelo;
 import java.util.ArrayList;
 
 public class ComprobadorDeVictoria {
-    private final int IGUALDADES = 3;
+    private static final int IGUALDADES = 3;
 
-    public boolean comprobarHayGanador(Ficha[][] tablero, int jugador, int fila, int columna, int filasTotales, int columnasTotales) {
+    public static boolean comprobarHayGanador(Ficha[][] tablero, int jugador, int fila, int columna, int filasTotales, int columnasTotales) {
         return (comprobarGanadorEnLista(extraerFila(tablero, fila, columnasTotales), jugador) ||
                 comprobarGanadorEnLista(extraerColumna(tablero, columna, filasTotales), jugador) ||
                 comprobarGanadorEnLista(extraerDiagonalAscendente(tablero, fila, columna, filasTotales, columnasTotales), jugador) ||
                 comprobarGanadorEnLista(extraerDiagonalDescendente(tablero, fila, columna, filasTotales, columnasTotales), jugador));
     }
 
-    private ArrayList<Ficha> extraerDiagonalDescendente(Ficha[][] tablero, int fila, int columna, int filasTotales, int columnasTotales) {
+    private static ArrayList<Ficha> extraerDiagonalDescendente(Ficha[][] tablero, int fila, int columna, int filasTotales, int columnasTotales) {
         ArrayList<Ficha> diagonalDescendente = new ArrayList<>();
         int suma = fila + columna;
         int filaA;
@@ -33,7 +33,7 @@ public class ComprobadorDeVictoria {
         return diagonalDescendente;
     }
 
-    private ArrayList<Ficha> extraerDiagonalAscendente(Ficha[][] tablero, int fila, int columna, int filasTotales, int columnasTotales) {
+    private static ArrayList<Ficha> extraerDiagonalAscendente(Ficha[][] tablero, int fila, int columna, int filasTotales, int columnasTotales) {
         ArrayList<Ficha> diagonalAscendente = new ArrayList<>();
         int filaA;
         int columnaA;
@@ -53,7 +53,7 @@ public class ComprobadorDeVictoria {
         return diagonalAscendente;
     }
 
-    private ArrayList<Ficha> extraerFila(Ficha[][] tablero, int fila, int columnasTotales) {
+    private static ArrayList<Ficha> extraerFila(Ficha[][] tablero, int fila, int columnasTotales) {
         ArrayList<Ficha> horizontal = new ArrayList<>();
         for (int pos = 0; pos < columnasTotales; pos++) {
             if (tablero[fila][pos] != null) horizontal.add(tablero[fila][pos]);
@@ -62,7 +62,7 @@ public class ComprobadorDeVictoria {
         return horizontal;
     }
 
-    private ArrayList<Ficha> extraerColumna(Ficha[][] tablero, int columna, int filasTotales) {
+    private static ArrayList<Ficha> extraerColumna(Ficha[][] tablero, int columna, int filasTotales) {
         ArrayList<Ficha> vertical = new ArrayList<>();
         for (int pos = 0; pos < filasTotales; pos++) {
             if (tablero[pos][columna] != null) vertical.add(tablero[pos][columna]);
@@ -71,7 +71,7 @@ public class ComprobadorDeVictoria {
         return vertical;
     }
 
-    private boolean comprobarGanadorEnLista(ArrayList<Ficha> tira, int jugador) {
+    private static boolean comprobarGanadorEnLista(ArrayList<Ficha> tira, int jugador) {
         int contador = 0;
         int iguales = 0;
         int pos = 0;

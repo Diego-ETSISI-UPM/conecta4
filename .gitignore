@@ -4,4 +4,12 @@
 *.iml
 *.ipr
 
+# carpetas
+out
 target
+
+# archivos
+.classpath
+.project
+conecta4.iml
+*.bak

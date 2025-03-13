@@ -14,7 +14,7 @@ public class ServicioPartida {
         this.caretaker = caretaker;
     }
 
-    public void hacerJugadaNueva(int columna) {
+    public void hacerJugadaNueva(int columna) throws IllegalArgumentException{
         if (!(columna >= 0 && columna < this.tablero.getColumnasTotales())) {
             throw new IllegalArgumentException("columna " + (columna + 1) + " no puede ser, debe estar entre 1 y " + this.tablero.getColumnasTotales());
         }
@@ -26,12 +26,12 @@ public class ServicioPartida {
     public void hacerJugadaNuevaEntrenamiento(int columna) {
         this.hacerJugadaNueva(columna);
         if (!this.tablero.comprobarHayGanador(this.tablero.getLastFicha().getJugador(), this.tablero.getLastFicha().getFila(), this.tablero.getLastFicha().getColumna())) {
-            hacerJugadaNuevaAuto();
+            hacerJugadaNueva();
             this.caretaker.addMemento(this.tablero.createMemento());
         }
     }
 
-    public void hacerJugadaNuevaAuto() {
+    public void hacerJugadaNueva() {
         Random aleatorio = new Random();
         int columna = aleatorio.nextInt(0, 7);
         this.tablero.almacenarJugadaNueva(columna);
@@ -40,7 +40,7 @@ public class ServicioPartida {
 
     public void jugarModoDemo() {
         for (int jugada = 0; jugada < this.tablero.getJugadasTotales(); jugada++) {
-            hacerJugadaNuevaAuto();
+            hacerJugadaNueva();
             if (this.tablero.comprobarHayGanador(this.tablero.getLastFicha().getJugador(), this.tablero.getLastFicha().getFila(), this.tablero.getLastFicha().getColumna())) {
                 jugada = this.tablero.getJugadasTotales();
             }

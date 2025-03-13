@@ -10,7 +10,8 @@ import es.upm.conecta4.servicios.ServicioPartida;
 public class DependencyInjector {
     public void inject() {
         Tablero tablero = new Tablero();
-        Vista vista = new Vista(tablero);
+        Vista vista = new Vista(); //tablero
+        tablero.setTableroObserver(vista);
         Caretaker caretaker = new Caretaker();
         ServicioPartida partida = new ServicioPartida(tablero, caretaker);
         CLI juego = new CLI(partida, vista);
